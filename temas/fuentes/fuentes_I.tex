@@ -147,19 +147,134 @@
 \end{frame}
 
 % -------------------------------------------------
+\begin{frame}{\textquestiondown Dónde aparece esto hoy?}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.48\textwidth}
+\begin{block}{Redes sociales y recomendación}
+\scriptsize
+\begin{itemize}
+  \item Secuencias de impresión, visualización, salto (\texttt{skip}), \textit{like}, repetición (\textit{rewatch}), abandono.
+\end{itemize}
+\end{block}
+
+\column{0.48\textwidth}
+\begin{block}{Agentes y copilotos de desarrollo}
+\scriptsize
+\begin{itemize}
+  \item Secuencias de pedido, sugerencia, corrección, aceptación, error, reintento.
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.55em}
+{\centering\small\keybox{Nos permiten estudiar \warm{secuencias probabilísticas}.}}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Supongamos una plataforma de contenido}
+\small
+\begin{itemize}
+  \item Observamos \warm{sesiones de usuario}; cada sesión genera una \warm{secuencia de interacciones}.
+  \item Queremos modelar esa secuencia en forma \warm{probabilística}.
+  \item Buscamos entender \warm{interés}, \warm{desinterés} y \warm{abandono} (sin entrar aún al diseño del algoritmo de recomendación).
+\end{itemize}
+
+\vspace{0.5em}
+{\small\keybox{El objeto de estudio es la \warm{trayectoria} observada, no ``la red social'' en abstracto.}}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{La fuente emite símbolos}
+\small
+\begin{itemize}
+  \item La \warm{fuente} no es la plataforma entera: es el \warm{mecanismo probabilístico} que produce la secuencia de eventos.
+  \item En cada paso, la sesión emite un símbolo de un conjunto finito \(S\) (por ejemplo \texttt{skip}, \texttt{watch}, \texttt{like}, \texttt{exit}).
+\end{itemize}
+
+\vspace{0.45em}
+{\small\keybox{Formalizamos \warm{qué cuenta como símbolo}: un \emph{evento observable} en un instante discreto de la sesión.}}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Sin memoria y con memoria (mismo feed, distinto modelo)}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.48\textwidth}
+\begin{block}{Sin memoria}
+\small
+\begin{itemize}
+  \item Cada interacción ocurre con \warm{probabilidades fijas}; no depende del paso anterior (modelo burdo, útil como base).
+\end{itemize}
+\end{block}
+
+\column{0.48\textwidth}
+\begin{block}{Con memoria}
+\small
+\begin{itemize}
+  \item La probabilidad del siguiente evento \warm{depende} del contexto reciente (p.\,ej.\ tras un \texttt{skip} no es lo mismo que tras un \texttt{watch} prolongado).
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.65em}
+{\small\keybox{El siguiente paso formal es la \warm{propiedad de Markov}: el futuro depende del presente sólo a través del \emph{estado actual}.}}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Cadena de estados de la sesión}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.52\textwidth}
+\small
+\begin{itemize}
+  \item Resumimos la sesión en \warm{estados} que describen la situación del usuario frente al contenido.
+  \item Las transiciones siguen probabilidades \(P(S_{t+1}\mid S_t)\): una \warm{cadena de Markov}.
+\end{itemize}
+
+\vspace{0.35em}
+\scriptsize
+\textit{I}: impresión,\quad
+\textit{V}: visualización,\quad
+\textit{S}: skip,\quad
+\textit{L}: like,\quad
+\textit{E}: exit.
+
+\column{0.44\textwidth}
+\begin{center}
+\resizebox{0.90\linewidth}{!}{%
+\begin{tikzpicture}[>=Latex,node distance=0.95cm and 0.85cm,
+  st/.style={draw=CatNavy,circle,minimum size=8.5mm,fill=CatLight,thick,font=\scriptsize\bfseries}]
+  \node[st] (I) {I};
+  \node[st,right=of I] (V) {V};
+  \node[st,right=of V] (S) {S};
+  \node[st,below left=0.8cm and 0.12cm of V] (L) {L};
+  \node[st,below right=0.8cm and 0.12cm of V] (E) {E};
+  \draw[CatBlue,thick,-{Latex[length=2.3mm]}] (I) -- (V);
+  \draw[CatBlue,thick,-{Latex[length=2.3mm]}] (V) -- (S);
+  \draw[CatBlue,thick,-{Latex[length=2.3mm]},dashed] (V) -- (L);
+  \draw[CatBlue,thick,-{Latex[length=2.3mm]},dashed] (V) -- (E);
+  \draw[CatBlue,thick,-{Latex[length=2.3mm]},dashed,bend left=16] (S) to (E);
+\end{tikzpicture}%
+}
+\end{center}
+\end{columns}
+
+\vspace{0.12em}
+{\scriptsize\keybox{\warm{Esquema cualitativo.} Después usamos \(\{0,1,2\}\) para fijar \(\M\) y \(\bm{V}_t\).}}
+\end{frame}
+
+% -------------------------------------------------
 \begin{frame}{\textquestiondown Qué puede modelarse como fuente de información?}
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.56\textwidth}
 \begin{itemize}
-  \item texto
-  \item audio
-  \item imágenes
-  \item video
-  \item señales biomédicas, meteorológicas o satelitales
+  \item contenido textual y modelos de lenguaje
+  \item audio, voz y señales acústicas
+  \item contenido visual y visión computacional
+  \item video y streaming
+  \item telemetría, sensores y observabilidad (salud, clima, satélites, \textit{logs})
 \end{itemize}
 
 \vspace{0.35em}
-{\small\keybox{\warm{Idea clave:} en Teoría de la Información no nos interesa la semántica del mensaje, sino la \warm{estructura probabilística} de sus emisiones.}}
+{\small\keybox{\warm{Idea clave:} no nos interesa la semántica del mensaje, sino la \warm{estructura probabilística} de sus emisiones. Incluye desde \warm{feeds} hasta \warm{logs} de sistemas.}}
 
 \column{0.40\textwidth}
 \begin{center}
@@ -175,9 +290,9 @@
 
   \node[leaf,below left=7mm and 10mm of src] (t) {Texto};
   \node[leaf,below right=7mm and 10mm of src] (a) {Audio};
-  \node[leaf,below=8mm of t] (i) {Imagen};
+  \node[leaf,below=8mm of t] (i) {\scriptsize Visual};
   \node[leaf,below=8mm of a] (v) {Video};
-  \node[leaf,below=10mm of $(i)!0.5!(v)$] (s) {Señales};
+  \node[leaf,below=10mm of $(i)!0.5!(v)$] (s) {\scriptsize Telem.};
 
   \draw[link] (src.south) to[out=240,in=90] (t.north);
   \draw[link] (src.south) to[out=300,in=90] (a.north);
@@ -194,18 +309,18 @@
 \begin{frame}{Una fuente como proceso estocástico}
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.58\textwidth}
+\small
 \begin{itemize}
-  \item En cada instante \(t\), la fuente emite un símbolo \(s_i(t)\).
-  \item Los símbolos pertenecen a un conjunto \(S=\{s_i\}\).
-  \item La emisión evoluciona en el tiempo según probabilidades.
+  \item En cada instante \(t\), la fuente emite un símbolo \(s_i(t)\in S=\{s_i\}\).
+  \item La emisión evoluciona en el tiempo según probabilidades; en una sesión de uso, \(s_i(t)\) es un \warm{evento observable}.
 \end{itemize}
 
-\vspace{0.55em}
-\keybox{Si conocemos esas probabilidades, podemos \warm{modelar} la fuente y también \warm{simularla} en Python.}
+\vspace{0.35em}
+\keybox{Si conocemos esas probabilidades, podemos \warm{modelar} la fuente y \warm{simularla} en Python (la misma idea que en el feed).}
 
 \column{0.38\textwidth}
 \begin{center}
-\begin{tikzpicture}[>=Latex]
+\begin{tikzpicture}[>=Latex,scale=0.88,transform shape]
   \draw[CatNavy,thick] (0,0) -- (4.4,0);
   \foreach \x/\lab/\sym in {0.55/{t_0}/{s_0},1.75/{t_1}/{s_2},2.95/{t_2}/{s_1},4.1/{t_3}/{s_2}} {
     \draw[CatNavy,thick] (\x,0.13) -- (\x,-0.13);
@@ -222,47 +337,49 @@
 \begin{frame}{Ejemplos cercanos a la práctica}
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.32\textwidth}
-\begin{block}{Texto predictivo}
-\small La próxima letra o palabra depende de las anteriores.
+\begin{block}{Texto y secuencias}
+\small Teclado predictivo: la siguiente letra o palabra depende del contexto local (\warm{modelado de secuencias}).
 \end{block}
 
 \column{0.32\textwidth}
-\begin{block}{Monitoreo biomédico}
-\small Un ECG o una señal respiratoria tiene regularidades temporales.
+\begin{block}{Telemetría y salud}
+\small ECG o respiración como serie temporal; \warm{telemetría} biomédica con regularidades en el tiempo.
 \end{block}
 
 \column{0.32\textwidth}
-\begin{block}{Imágenes y video}
-\small Los píxeles vecinos y los cuadros consecutivos no son independientes.
+\begin{block}{Visual y video}
+\small \warm{Contenido visual:} correlación espacial entre píxeles; \warm{video:} continuidad entre cuadros.
 \end{block}
 \end{columns}
 
 \vspace{0.6em}
-\keybox{Estos ejemplos son consistentes con el enfoque original de la materia, que ya trabaja con \warm{lenguaje, imágenes y señales}.}
+\keybox{Tres contextos distintos, misma idea: los datos muestran \warm{dependencia} (en el tiempo o entre vecinos); no bastan modelos \warm{sin memoria}. Hay que capturar esa estructura para describir la fuente con rigor.}
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}{Dos tipos de fuentes discretas}
+\begin{frame}{Mismo ejemplo, dos supuestos}
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.48\textwidth}
 \begin{block}{Sin memoria}
+\small
 \begin{itemize}
-  \item símbolos independientes
-  \item alcanza con \(S\) y \(p(s_i)\)
+  \item En el feed: \texttt{skip}/\texttt{like}/\ldots\ con probabilidades fijas, sin mirar el paso anterior.
+  \item En general: símbolos independientes; alcanza \(S\) y \(p(s_i)\).
 \end{itemize}
 \end{block}
 
 \column{0.48\textwidth}
 \begin{block}{Con memoria}
+\small
 \begin{itemize}
-  \item el pasado influye
-  \item importa el orden temporal
+  \item En el feed: la siguiente interacción depende de lo recién observado (estado actual).
+  \item En general: el pasado influye; importa el orden temporal.
 \end{itemize}
 \end{block}
 \end{columns}
 
 \vspace{0.8em}
-\keybox{Nos vamos a concentrar en \warm{fuentes con memoria de orden 1}, porque son un primer modelo simple pero muy útil.}
+\keybox{Nos concentramos en \warm{fuentes con memoria de orden 1}: un modelo simple y muy útil, también para \warm{sesiones}.}
 \end{frame}
 
 % -------------------------------------------------
@@ -270,8 +387,8 @@
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.60\textwidth}
 \begin{itemize}
-  \item La probabilidad de emitir en \(t+1\) depende sólo del símbolo en \(t\).
-  \item Esto define una \warm{cadena de Markov}.
+  \item La probabilidad del símbolo o estado en \(t+1\) depende sólo del símbolo en \(t\).
+  \item Esto define una \warm{cadena de Markov} (siguiente estado de la sesión dado el actual).
   \item Se modela con probabilidades condicionales de transición.
 \end{itemize}
 
@@ -290,12 +407,12 @@ $}
 \warm{Mensaje clave}\\[0.3em]
 el pasado importa,\\
 pero sólo a través\\
-del estado actual.}
+del estado actual de la sesión.}
 \end{columns}
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}{Memoria y estructura en lenguaje}
+\begin{frame}{Memoria y estructura: el mismo principio en otro alfabeto}
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.49\textwidth}
 \begin{block}{Orden 0}
@@ -317,7 +434,7 @@ del estado actual.}
 \end{columns}
 
 \vspace{0.35em}
-\keybox{A mayor memoria, aparece más \warm{estructura} en la secuencia generada.}
+\keybox{A mayor memoria, aparece más \warm{estructura} en la secuencia. El feed usa otro alfabeto; la \warm{memoria} es la misma idea.}
 \end{frame}
 
 % -------------------------------------------------
@@ -361,9 +478,8 @@ del estado actual.}
 \end{bmatrix}
 \]
 
-\vspace{0.25em}
-{\scriptsize\keybox{\warm{Convención:} la columna \(i\) representa el estado actual.\\
-La fila indica el siguiente símbolo.}}
+\vspace{0.2em}
+{\scriptsize\keybox{\warm{Convención:} columna \(i\)=estado actual; fila=siguiente. \warm{Nota:} mismo formalismo para una sesión; el ejemplo numérico usa \(\{0,1,2\}\) y la \(\M\) de arriba.}}
 \end{columns}
 \end{frame}
 
@@ -372,6 +488,7 @@ La fila indica el siguiente símbolo.}}
 \begin{itemize}
   \item Si conocemos la condición inicial, podemos seguir la evolución de la fuente.
   \item Para eso usamos el \warm{vector de estado}.
+  \item \textbf{Lectura aplicada:} \(\Vt\) distribuye probabilidad entre estados al tiempo \(t\) (incertidumbre del modelo sobre la sesión).
 \end{itemize}
 
 \vspace{0.6em}
@@ -439,7 +556,7 @@ p_t(s_0)\\ p_t(s_1)\\ p_t(s_2)
 \end{columns}
 
 \vspace{0.05em}
-\keybox{La distribución cambia al principio, pero empieza a acercarse a un comportamiento \warm{estable}.}
+\keybox{Al principio la distribución cambia; luego se acerca a un comportamiento \warm{estable} (mezcla de estados en el largo plazo del modelo).}
 \end{frame}
 
 % -------------------------------------------------
@@ -472,7 +589,7 @@ p_t(s_0)\\ p_t(s_1)\\ p_t(s_2)
 \end{center}
 
 \vspace{-0.25em}
-{\scriptsize\keybox{Este gráfico es ideal para enlazar con el notebook: el estudiante ve enseguida \warm{qué converge} y \warm{cómo converge}.}}
+{\scriptsize\keybox{Enlaza con el notebook: se ve \warm{qué converge} y \warm{cómo converge} (analítico vs.\ sesiones simuladas).}}
 \end{frame}
 
 % -------------------------------------------------
@@ -495,9 +612,7 @@ p_t(s_0)\\ p_t(s_1)\\ p_t(s_2)
 \]
 
 \column{0.36\textwidth}
-\keybox{\warm{Ojo:} la fuente no deja de ser aleatoria.\\[0.35em]
-Lo que se estabiliza es la \warm{distribución global}\\
-de emisión.}
+\keybox{\scriptsize\warm{Ojo:} la fuente sigue siendo aleatoria; se estabiliza la \warm{distribución} de emisión. En sesiones largas, las \warm{frecuencias} tienden a esa mezcla (ergodicidad).}
 \end{columns}
 \end{frame}
 
@@ -507,17 +622,17 @@ de emisión.}
 \column{0.56\textwidth}
 \begin{itemize}
   \item Podemos resolver analíticamente.
-  \item También podemos \warm{simular} la fuente.
+  \item También podemos \warm{simular} la fuente (generar trayectorias o \warm{sesiones sintéticas}).
   \item La simulación sirve para:
   \begin{itemize}
-    \item validar resultados,
+    \item validar resultados y frecuencias empíricas frente a \(\bm{V}^{\ast}\),
     \item construir intuición,
     \item conectar teoría y código.
   \end{itemize}
 \end{itemize}
 
-\vspace{0.45em}
-\keybox{En lugar de mostrar pseudocódigo largo en la PPT, conviene dejar el detalle en \warm{Python/Colab}.}
+\vspace{0.28em}
+\keybox{\small El detalle implementativo va en \warm{Python/Colab}.}
 
 \column{0.40\textwidth}
 \begin{center}
@@ -540,20 +655,21 @@ de emisión.}
 \begin{block}{Demo sugerida en vivo}
 \scriptsize
 \begin{enumerate}
-  \item definir la matriz \(\M\),
-  \item calcular \(\bm{V}_1,\bm{V}_2,\bm{V}_3\),
-  \item estimar \(\bm{V}_t\) por simulación,
-  \item comparar analítico vs Monte Carlo,
-  \item observar la convergencia hacia \(\bm{V}^{\ast}\).
+  \setlength{\itemsep}{0.12em}
+  \item \textbf{Estados} de interacción (\texttt{skip}, \texttt{watch}, \texttt{like}, \texttt{exit} o \(I,V,S,L,E\)) y matriz \(\M\) (convención de clase).
+  \item Simular \textbf{sesiones}; calcular \(\bm{V}_t=\M^{t}\bm{V}_0\) y contrastar con frecuencias simuladas.
+  \item Obtener \(\bm{V}^{\ast}\) analíticamente vs.\ Monte Carlo en el largo plazo.
+  \item \textbf{Experimentar} con \(\M\) (p.\,ej.\ más \texttt{exit} tras \texttt{skip}) y observar \(\bm{V}^{\ast}\).
 \end{enumerate}
+\vspace{0.2em}
+{\scriptsize\itshape Puente: \warm{analítico} \(\leftrightarrow\) \warm{sesiones sintéticas}.}
 \end{block}
-
 
 \column{0.38\textwidth}
 \begin{center}
 \IfFileExists{assets/fuentes_I_II_colab.png}{%
   \href{\ColabFuentesNotebookUrl}{%
-    \includegraphics[width=0.74\linewidth]{assets/fuentes_I_II_colab.png}%
+    \includegraphics[width=0.66\linewidth]{assets/fuentes_I_II_colab.png}%
   }%
 }{%
   \href{\ColabFuentesNotebookUrl}{%
@@ -562,7 +678,6 @@ de emisión.}
 }
 \end{center}
 
-\vspace{-0.25em}
 \end{columns}
 \end{frame}
 
@@ -573,6 +688,7 @@ de emisión.}
 \scriptsize
 \begin{itemize}
   \item una fuente puede modelarse como proceso estocástico;
+  \item las \warm{secuencias de uso} en productos digitales son un caso directo (feed, telemetría, \textit{logs});
   \item sin memoria y con memoria no son lo mismo;
   \item una cadena de Markov se describe con una matriz de transición;
   \item los vectores de estado muestran la evolución temporal;

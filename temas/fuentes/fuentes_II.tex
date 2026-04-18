@@ -122,6 +122,40 @@
 \end{tikzpicture}%
 }
 
+% Sesión tipo feed (motivación); probabilidades ilustrativas coherentes con filas estocásticas.
+\newcommand{\FuentesIIGrafoRRSSSesion}{%
+\begin{tikzpicture}[>=Latex,scale=0.68,transform shape]
+  \tikzset{rrss/.style={draw=CatNavy,circle,minimum size=8mm,fill=CatLight,thick,font=\small}}
+  \node[rrss] (I) at (0,1.05) {$I$};
+  \node[rrss] (V) at (2.35,1.05) {$V$};
+  \node[rrss] (L) at (4.7,1.05) {$L$};
+  \node[rrss] (S) at (1.15,-1.25) {$S$};
+  \node[rrss] (E) at (3.55,-1.25) {$E$};
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick,shorten >=1.8pt,shorten <=1.8pt]
+    (I) -- node[pos=0.45,above,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(0.5\)} (V);
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick,shorten >=1.8pt,shorten <=1.8pt,bend left=12]
+    (I) to node[pos=0.5,left,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(0.3\)} (S);
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick,shorten >=1.8pt,shorten <=1.8pt,bend left=14]
+    (I) to node[pos=0.5,right,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(0.2\)} (E);
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick,shorten >=1.8pt,shorten <=1.8pt]
+    (V) -- node[pos=0.5,above,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(0.25\)} (L);
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick,shorten >=1.8pt,shorten <=1.8pt,bend left=10]
+    (V) to node[pos=0.55,left,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(0.25\)} (S);
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick,loop above,min distance=11mm]
+    (V) to node[pos=0.5,above,yshift=1pt,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(0.5\)} (V);
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick,shorten >=1.8pt,shorten <=1.8pt,bend left=16]
+    (L) to node[pos=0.5,below,sloped,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(0.5\)} (V);
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick,shorten >=1.8pt,shorten <=1.8pt]
+    (L) -- node[pos=0.55,right,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(0.5\)} (E);
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick,shorten >=1.8pt,shorten <=1.8pt,bend left=14]
+    (S) to node[pos=0.5,left,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(0.7\)} (I);
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick,shorten >=1.8pt,shorten <=1.8pt]
+    (S) -- node[pos=0.45,below,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(0.3\)} (E);
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick,loop below,min distance=10mm]
+    (E) to node[pos=0.5,below,yshift=-2pt,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(1\)} (E);
+\end{tikzpicture}%
+}
+
 \newcommand{\qrplaceholder}[1]{%
 \begin{tikzpicture}
   \node[draw=CatWarm,rounded corners=4pt,dashed,very thick,minimum width=2.4cm,minimum height=2.4cm,fill=white] (q) {};
@@ -169,7 +203,94 @@
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}{Punto de partida: lo que ya sabemos}
+\begin{frame}{Motivación: secuencias en productos reales}
+\begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
+\column{0.48\textwidth}
+\small
+\textbf{Ejemplo A --- feed / recomendación}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+  \item impresión \(\to\) visualización \(\to\) \emph{skip}
+  \item like, rewatch, abandono\ldots
+\end{itemize}
+
+\column{0.48\textwidth}
+\small
+\textbf{Ejemplo B --- agente / copilot}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+  \item pedido \(\to\) sugerencia \(\to\) corrección
+  \item aceptación, error, reintento\ldots
+\end{itemize}
+\end{columns}
+
+\vspace{0.55em}
+\keybox{\small Misma pregunta en ambos casos: cómo evoluciona una \warm{secuencia de estados} y qué podemos predecir sobre \warm{llegadas}, \warm{retornos} y \warm{dependencia temporal}.}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}[t,shrink=5]{Caso RRSS: sesiones como secuencias}
+\small
+\begin{itemize}\setlength{\itemsep}{0.2em}
+  \item En un equipo de redes sociales analizamos \warm{sesiones}: interacciones ordenadas del usuario con contenido corto.
+  \item Objetivo: interés, desinterés y \warm{abandono}; mejorar recomendación y experiencia.
+  \item Preguntas típicas:
+  \begin{itemize}\setlength{\itemsep}{0.12em}\scriptsize
+    \item \textquestiondown Probabilidad de interacción positiva tras \(n\) pasos; \textquestiondown cuándo ocurre \emph{por primera vez}?
+    \item \textquestiondown Cuándo \emph{vuelve} un comportamiento (p.\,ej.\ skip); \textquestiondown qué \emph{persiste}? \textquestiondown Relación entre señales (vista, like)?
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}[t]{Modelo de estados (sesión simplificada)}
+\small
+\begin{itemize}\setlength{\itemsep}{0.2em}
+  \item Cada paso es un \textbf{estado} (Markov de primer orden como primer modelo).
+  \item \(I\) impresión, \(V\) visualización prolongada, \(L\) like, \(S\) skip, \(E\) exit (abandono).
+\end{itemize}
+
+\vspace{0.3em}
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=0.6cm]
+  \tikzset{rrss/.style={draw=CatNavy,circle,minimum size=8mm,fill=CatLight,thick,font=\small}}
+  \node[rrss] (I) {$I$};
+  \node[rrss,right=of I] (V) {$V$};
+  \node[rrss,right=of V] (L) {$L$};
+  \node[rrss,below=0.75cm of V] (S) {$S$};
+  \node[rrss,right=1.05cm of S] (E) {$E$};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.2em}
+\keybox{\scriptsize Ilustrativo: se puede enriquecer (p.\,ej.\ rewatch); priorizamos \warm{lectura clara} del formalismo.}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}[t]{Grafo de sesión y estimación desde logs}
+\begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
+\column{0.44\textwidth}
+\small
+\begin{itemize}
+  \item Las probabilidades \(p_{j/i}\) son \warm{estimables}: a partir de logs, contar transiciones consecutivas \(i\to j\) y normalizar por cuántas veces aparece \(i\) como origen.
+\end{itemize}
+
+\vspace{0.25em}
+\[
+p_{j/i}\approx\frac{\#\text{transiciones } i\to j}{\#\text{apariciones de } i}
+\]
+
+\vspace{0.2em}
+\keybox{\scriptsize Grafo con valores \warm{plausibles} (no datos reales).}
+
+\column{0.52\textwidth}
+\vspace{-0.2em}
+\begin{center}
+\FuentesIIGrafoRRSSSesion
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Del feed al formalismo: lo que ya sabemos}
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.58\textwidth}
 \begin{itemize}
@@ -179,7 +300,7 @@
 \end{itemize}
 
 \vspace{0.45em}
-\keybox{En esta clase damos un paso más: queremos medir cuánto tarda la fuente en \warm{llegar}, \warm{volver} y \warm{acoplarse}.}
+\keybox{En esta clase damos un paso más: medir cuánto tarda la fuente en \warm{llegar}, \warm{volver} y \warm{acoplarse} --- el mismo lenguaje para sesiones o para símbolos abstractos.}
 
 \column{0.36\textwidth}
 \begin{center}
@@ -212,11 +333,14 @@ p_{j/i}(n)=[\M^n]_{j,i}
 \]
 
 \vspace{0.45em}
-\keybox{\warm{Lectura directa:} \(\M^n\) resume qué puede pasar después de \(n\) transiciones.}
+\keybox{\warm{Lectura directa:} \(\M^n\) resume qué puede pasar después de \(n\) transiciones.\\
+\warm{RRSS:} probabilidad de estar en like o en abandono tras \(n\) interacciones (desde un estado inicial de sesión).}
 \end{frame}
 
 % -------------------------------------------------
 \begin{frame}[t,shrink=3]{Ejemplo: llegar a \(2\) desde \(0\) en \(2\) pasos}
+{\small\textit{Analogía RRSS: ``llegar'' a un estado objetivo de sesión (p.\,ej.\ \(L\) o \(E\)) en \(n\) pasos.}\par}
+\vspace{0.35em}
 \begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
 \column{0.55\textwidth}
 \[
@@ -354,7 +478,8 @@ p_{j/i}(n)=\sum_k p_{k/i}(m)\,p_{j/k}(n-m)
 \]
 
 \vspace{0.45em}
-\keybox{\warm{Interpretación:} para llegar de \(i\) a \(j\) en \(n\) pasos, la fuente puede pasar por distintos estados intermedios \(k\).}
+\keybox{\warm{Interpretación:} para llegar de \(i\) a \(j\) en \(n\) pasos, la fuente puede pasar por distintos estados intermedios \(k\).\\
+\warm{RRSS:} sumar caminos que pasan por distintos estados de sesión entre el inicio y el objetivo.}
 \end{frame}
 
 % -------------------------------------------------
@@ -367,7 +492,8 @@ p_{j/i}(n)=\sum_k p_{k/i}(m)\,p_{j/k}(n-m)
 \end{itemize}
 
 \vspace{0.45em}
-\keybox{La accesibilidad no dice \emph{cuán probable} es llegar, sino simplemente si \warm{se puede llegar}.}
+\keybox{La accesibilidad no dice \emph{cuán probable} es llegar, sino simplemente si \warm{se puede llegar}.\\
+\warm{RRSS:} \textquestiondown existe algún camino de sesión desde una impresión hasta el abandono?}
 
 \column{0.38\textwidth}
 \begin{center}
@@ -397,7 +523,8 @@ f_{j/i}(n)=P(\text{primera llegada a } s_j \text{ en } n \text{ pasos}\mid S_t=s
 \]
 
 \vspace{0.45em}
-\keybox{\warm{Diferencia importante:} transición total y primera transición no son lo mismo.}
+\keybox{\warm{Diferencia importante:} transición total y primera transición no son lo mismo.\\
+\warm{RRSS:} distribución del \emph{primer} like o de la primera visualización prolongada, no ``estar en \(L\) en el paso \(n\)'' con visitas previas.}
 \end{frame}
 
 % -------------------------------------------------
@@ -418,7 +545,8 @@ f_{j/i}(3)=p_{j/i}(3)-f_{j/i}(1)\,p_{j/j}(2)-f_{j/i}(2)\,p_{j/j}(1)
 \]
 
 \vspace{0.45em}
-\keybox{La idea es restar los casos en los que la fuente \warm{ya había llegado antes}.}
+\keybox{La idea es restar los casos en los que la fuente \warm{ya había llegado antes}.\\
+\warm{RRSS:} hay que excluir sesiones que ya pasaron por el objetivo antes del paso \(n\).}
 
 \vspace{0.35em}
 \[
@@ -439,7 +567,8 @@ f_{j/i}(n)=p_{j/i}(n)-\sum_{k=1}^{n-1} f_{j/i}(k)\,p_{j/j}(n-k)
 \]
 
 \vspace{0.45em}
-\keybox{\warm{Lectura operativa:} \(\mu_{j/i}\) es el número promedio de pasos necesarios para llegar por primera vez desde \(i\) hasta \(j\).}
+\keybox{\warm{Lectura operativa:} \(\mu_{j/i}\) es el número promedio de pasos necesarios para llegar por primera vez desde \(i\) hasta \(j\).\\
+\warm{RRSS:} pasos promedio hasta el primer like (o hasta el primer abandono) desde el inicio de la sesión.}
 \end{frame}
 
 % -------------------------------------------------
@@ -455,12 +584,15 @@ f_{i/i}(n)=P(\text{primer retorno a } s_i \text{ en } n \text{ pasos}\mid S_t=s_
 \]
 
 \vspace{0.55em}
-\keybox{No es lo mismo \emph{estar otra vez en \(i\)} que \warm{volver por primera vez} a \(i\).}
+\keybox{No es lo mismo \emph{estar otra vez en \(i\)} que \warm{volver por primera vez} a \(i\).\\
+\warm{RRSS:} cuándo \emph{vuelve} a aparecer un skip, o un patrón de reenganche, entre visitas al mismo estado.}
 \end{frame}
 
 % -------------------------------------------------
 \begin{frame}[t,shrink=3]{Ejemplo: recurrencia del símbolo \(0\)}
 \vspace{-0.35em}
+{\small\textit{Misma lógica que tiempos entre reapariciones de un evento en una traza de sesión.}\par}
+\vspace{0.35em}
 \begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
 \column{0.48\textwidth}
 {\scriptsize Cadena de \textbf{dos estados} \(\{0,1\}\) (columna \(i\): actual; fila \(j\): siguiente).}
@@ -542,7 +674,7 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}{Mapa conceptual de esta parte}
+\begin{frame}[t,shrink=3]{Mapa conceptual de esta parte}
 \small
 \begin{center}
 \begin{tikzpicture}[>=Latex,node distance=0.55cm]
@@ -560,8 +692,8 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 \end{tikzpicture}
 \end{center}
 
-\vspace{0.2em}
-\keybox{Hasta acá medimos \warm{llegadas y retornos}. Ahora queremos estimarlos con simulación y luego pasar a \warm{indicadores de acople}.}
+\vspace{0.15em}
+\keybox{\small Hasta acá: \warm{llegadas y retornos}. Siguiente: simulación y \warm{acople}. \warm{RRSS:} objetivo, reapariciones, tiempos medios.}
 \end{frame}
 
 % -------------------------------------------------
@@ -576,7 +708,8 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 \end{itemize}
 
 \vspace{0.45em}
-\keybox{La simulación reemplaza una cuenta larga por una idea concreta: \warm{contar retornos} y observar convergencia.}
+\keybox{La simulación reemplaza una cuenta larga por una idea concreta: \warm{contar retornos} y observar convergencia.\\
+\warm{Datos:} medir \emph{gaps} entre eventos en logs o en trazas simuladas.}
 
 \column{0.38\textwidth}
 \begin{center}
@@ -596,23 +729,23 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}{Notebook / Colab: recurrencia}
+\begin{frame}[t,shrink=6]{Notebook / Colab: del feed a las cuentas}
 \small
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.56\textwidth}
 \begin{block}{Demo sugerida en vivo}
 \scriptsize
-\begin{enumerate}
-  \item generar una cadena markoviana larga,
-  \item registrar los retornos al símbolo elegido,
-  \item estimar \(f_{i/i}(n)\),
-  \item calcular la media de recurrencia,
-  \item comparar con el valor teórico cuando sea posible.
+\begin{enumerate}\setlength{\itemsep}{0.08em}
+  \item simular \textbf{sesiones} (p.\,ej.\ estados \(I,V,L,S,E\)),
+  \item estimar \(\M\) desde trazas (\(i\to j\), normalizar por origen),
+  \item \(\M^n\): llegada a like o abandono en \(n\) pasos,
+  \item recurrencia / tiempos entre reapariciones por simulación,
+  \item autocorrelación simple de la sesión codificada (y cruces con otra señal).
 \end{enumerate}
 \end{block}
 
-\vspace{0.2em}
-\keybox{Ideal para mostrar cómo una definición teórica se vuelve una rutina simple en Python.}
+\vspace{0.15em}
+\keybox{\scriptsize Hilo RRSS \warm{ilustrativo}: mismas definiciones, rutinas cortas en Python. El grafo motivacional usa valores plausibles; en Colab se cambia \(\M\) y se contrasta con datos simulados.}
 
 \column{0.38\textwidth}
 \begin{center}
@@ -630,7 +763,7 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}[t]{Indicadores: media y desvío}
+\begin{frame}[t,shrink=4]{Indicadores: media y desvío}
 \vspace{-0.2em}
 \begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
 \column{0.50\textwidth}
@@ -644,8 +777,8 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
   \item Se pueden obtener en distintos instantes o en estado estacionario.
 \end{itemize}
 
-\vspace{0.35em}
-\keybox{\small En procesamiento de imágenes, por ejemplo, la media representa el brillo promedio y el desvío mide la dispersión de intensidades.}
+\vspace{0.3em}
+\keybox{\scriptsize \warm{Imágenes:} media \(\approx\) brillo; desvío \(\approx\) dispersión. \warm{Sesión:} estados codificados \(\Rightarrow\) nivel y variabilidad de la trayectoria.}
 
 \column{0.48\textwidth}
 \vspace{-0.08em}
@@ -695,7 +828,8 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 \end{itemize}
 
 \vspace{0.55em}
-\keybox{Si la fuente está en estado estacionario, estos indicadores dependen del retardo \(\tau\) y no del instante absoluto.}
+\keybox{Si la fuente está en estado estacionario, estos indicadores dependen del retardo \(\tau\) y no del instante absoluto.\\
+\warm{RRSS:} interés y desinterés suelen ir \emph{acoplados} en el tiempo dentro de la sesión.}
 \end{frame}
 
 % -------------------------------------------------
@@ -717,7 +851,8 @@ C_X(\tau)=E[(X_t-\mu)(X_{t+\tau}-\mu)]
 \]
 
 \vspace{0.45em}
-\keybox{\warm{Interpretación:} mide cuánto se parece la fuente a sí misma cuando la observamos con un corrimiento temporal \(\tau\).}
+\keybox{\warm{Interpretación:} mide cuánto se parece la fuente a sí misma cuando la observamos con un corrimiento temporal \(\tau\).\\
+\warm{RRSS:} persistencia del engagement (o del desinterés) a lo largo de la sesión.}
 
 \column{0.38\textwidth}
 \begin{center}
@@ -755,7 +890,8 @@ C_X(\tau)=E[(X_t-\mu)(X_{t+\tau}-\mu)]
 \end{itemize}
 
 \vspace{0.55em}
-\keybox{Valores altos de correlación indican mayor \warm{acople} entre dos fuentes.}
+\keybox{Valores altos de correlación indican mayor \warm{acople} entre dos fuentes.\\
+\warm{RRSS:} relación entre dos señales del comportamiento (p.\,ej.\ tiempo de visualización codificado y ocurrencia de like).}
 \end{frame}
 
 % -------------------------------------------------
@@ -763,6 +899,8 @@ C_X(\tau)=E[(X_t-\mu)(X_{t+\tau}-\mu)]
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.58\textwidth}
 \begin{itemize}
+  \item feeds, recomendación y productos con sesiones de usuario,
+  \item asistentes y flujos de trabajo asistido por software,
   \item reconocimiento de patrones,
   \item registración y fusión de imágenes,
   \item identificación biométrica,
@@ -795,7 +933,8 @@ C_X(\tau)=E[(X_t-\mu)(X_{t+\tau}-\mu)]
   \item la primera transición y la primera recurrencia refinan esa idea;
   \item las medias de espera resumen tiempos típicos de llegada y retorno;
   \item la simulación permite estimar estas cantidades en forma directa;
-  \item media, desvío y correlación ayudan a describir el comportamiento global y el acople.
+  \item media, desvío y correlación ayudan a describir el comportamiento global y el acople;
+  \item el caso del feed al inicio es \emph{motivación}: el formalismo aplica a cualquier fuente markoviana bien definida.
 \end{itemize}
 \end{block}
 
