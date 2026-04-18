@@ -99,26 +99,26 @@
   \end{tikzpicture}}
 \newcommand{\warm}[1]{\textcolor{CatWarmDark}{\textbf{#1}}}
 
-% Misma cadena de 3 estados que en Fuentes I (sin leyenda ni trayectoria resaltada).
+% Subconjunto de la sesión RRSS para las cuentas a mano: I (impresión), V (visualización), S (skip).
 \newcommand{\FuentesIIGrafoTresEstadosPlano}{%
 \begin{tikzpicture}[>=Latex,scale=0.74,transform shape]
-  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s0) at (0,1.05) {$0$};
-  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s1) at (3.05,1.05) {$1$};
-  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s2) at (1.525,-1.42) {$2$};
+  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (I) at (0,1.05) {$I$};
+  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (V) at (3.05,1.05) {$V$};
+  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (S) at (1.525,-1.42) {$S$};
   \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=15]
-    (s0) to node[pos=0.5,above,sloped,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/2\)} (s1);
+    (I) to node[pos=0.5,above,sloped,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/2\)} (V);
   \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=15]
-    (s1) to node[pos=0.5,below,sloped,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(2/3\)} (s0);
+    (V) to node[pos=0.5,below,sloped,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(2/3\)} (I);
   \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=24]
-    (s0) to node[pos=0.42,left,xshift=-1.5pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/2\)} (s2);
+    (I) to node[pos=0.42,left,xshift=-1.5pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/2\)} (S);
   \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=24]
-    (s2) to node[pos=0.42,right,xshift=1.5pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/4\)} (s0);
+    (S) to node[pos=0.42,right,xshift=1.5pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/4\)} (I);
   \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=16]
-    (s2) to node[pos=0.62,below,sloped,fill=white,inner sep=1.6pt,text=CatWarmDark,yshift=-1pt] {\scriptsize \(1/4\)} (s1);
+    (S) to node[pos=0.62,below,sloped,fill=white,inner sep=1.6pt,text=CatWarmDark,yshift=-1pt] {\scriptsize \(1/4\)} (V);
   \draw[-{Latex[length=2.5mm]},CatBlue,thick,loop above,min distance=14mm]
-    (s1) to node[pos=0.5,above,yshift=1pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/3\)} (s1);
+    (V) to node[pos=0.5,above,yshift=1pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/3\)} (V);
   \draw[-{Latex[length=2.5mm]},CatBlue,thick,loop below,min distance=14mm]
-    (s2) to node[pos=0.5,below,yshift=-2.5pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/2\)} (s2);
+    (S) to node[pos=0.5,below,yshift=-2.5pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/2\)} (S);
 \end{tikzpicture}%
 }
 
@@ -223,7 +223,7 @@
 \end{columns}
 
 \vspace{0.55em}
-\keybox{\small Misma pregunta en ambos casos: cómo evoluciona una \warm{secuencia de estados} y qué podemos predecir sobre \warm{llegadas}, \warm{retornos} y \warm{dependencia temporal}. \textit{Unidad con Fuentes I:} misma convención de \(\M\) y mismos objetos \(\Vt\), \(\Vs\).}
+\keybox{\small Misma pregunta en ambos casos: cómo evoluciona una \warm{secuencia de estados} y qué podemos predecir sobre \warm{llegadas}, \warm{retornos} y \warm{dependencia temporal}. \textit{Unidad con Fuentes I:} misma convención de \(\M\) y mismos objetos \(\Vt\), \(\Vs\). Para las cuentas a mano reducimos la sesión al subconjunto \(\{I,V,S\}\).}
 \end{frame}
 
 % -------------------------------------------------
@@ -302,7 +302,7 @@ p_{j/i}\approx\frac{\#\text{transiciones } i\to j}{\#\text{apariciones de } i}
 \end{itemize}
 
 \vspace{0.2em}
-{\scriptsize\keybox{Paso siguiente: \warm{llegar}, \warm{volver} y \warm{acoplarse} --- mismo marco que en Fuentes I (sesiones o símbolos abstractos).}}
+{\scriptsize\keybox{\warm{Repaso (Fuentes I):} \(\M\) modela transiciones locales; \(\Vt\) y \(\Vs\) la distribución en cada instante y en el largo plazo. Para las cuentas explícitas usamos el subconjunto \(\{I,V,S\}\) de la sesión RRSS. \warm{Continuidad:} ahora estudiamos la \warm{transición en \(n\) pasos}, \(p_{j/i}(n)=[\M^n]_{j,i}\).}}
 
 \column{0.36\textwidth}
 \begin{center}
@@ -340,34 +340,34 @@ p_{j/i}(n)=[\M^n]_{j,i}
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}[t,shrink=3]{Ejemplo: llegar a \(2\) desde \(0\) en \(2\) pasos}
-{\small\textit{Analogía RRSS: ``llegar'' a un estado objetivo de sesión (p.\,ej.\ \(L\) o \(E\)) en \(n\) pasos.}\par}
+\begin{frame}[t,shrink=3]{Ejemplo: llegar a \(S\) desde \(I\) en \(2\) pasos}
+{\small\textit{Subconjunto RRSS para las cuentas: \(I\) impresión, \(V\) visualización, \(S\) skip. Queremos llegar a \(S\) desde \(I\).}\par}
 \vspace{0.35em}
 \begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
 \column{0.55\textwidth}
 \[
-p_{2/0}(2)=p_{0/0}\,p_{2/0}+p_{1/0}\,p_{2/1}+p_{2/0}\,p_{2/2}
+p_{S/I}(2)=p_{I/I}\,p_{S/I}+p_{V/I}\,p_{S/V}+p_{S/I}\,p_{S/S}
 \]
 
 \vspace{0.35em}
 \[
-p_{2/0}(2)=0\cdot\frac12+\frac12\cdot0+\frac12\cdot\frac12=\frac14
+p_{S/I}(2)=0\cdot\frac12+\frac12\cdot0+\frac12\cdot\frac12=\frac14
 \]
 
 \vspace{0.38em}
-\keybox{En 2 pasos, la probabilidad de pasar de \(0\) a \(2\) es \warm{\(\frac14\)}.}
+\keybox{En 2 pasos, la probabilidad de pasar de \(I\) a \(S\) es \warm{\(\frac14\)}.}
 
 \column{0.42\textwidth}
 \begin{center}
 \begin{tikzpicture}[>=Latex,scale=0.74,transform shape]
-  % Leyenda corrida a la izquierda (sobre el sector del estado 0) para no cubrir el lazo de 1.
+  % Leyenda corrida a la izquierda (sobre el sector de I) para no cubrir el lazo de V.
   \node[anchor=south west,font=\scriptsize,align=left,text width=3.95cm,inner sep=2pt]
     (leg) at (-0.55,2.52) {\textcolor{CatBlue}{\rule{0.85em}{0.85ex}}~arcos de \(\M\) (un paso).\\
-    \textcolor{CatWarmDark}{\rule{0.85em}{0.85ex}}~trayectoria \(0\to 2\to 2\) (término \(p_{2/0}p_{2/2}\)).};
+    \textcolor{CatWarmDark}{\rule{0.85em}{0.85ex}}~trayectoria \(I\to S\to S\) (término \(p_{S/I}p_{S/S}\)).};
 
-  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s0) at (0,1.05) {$0$};
-  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s1) at (3.05,1.05) {$1$};
-  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s2) at (1.525,-1.42) {$2$};
+  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s0) at (0,1.05) {$I$};
+  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s1) at (3.05,1.05) {$V$};
+  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s2) at (1.525,-1.42) {$S$};
 
   \begin{scope}[on background layer]
     \draw[-{Latex[length=2.5mm]},CatWarmDark,line width=1.35pt,dash pattern=on 2.4pt off 2pt,shorten >=2.8pt,shorten <=2.8pt,bend left=22]
@@ -396,7 +396,7 @@ p_{2/0}(2)=0\cdot\frac12+\frac12\cdot0+\frac12\cdot\frac12=\frac14
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}[t]{Ejemplo: llegar a \(2\) desde \(0\) en \(3\) pasos}
+\begin{frame}[t]{Ejemplo: llegar a \(S\) desde \(I\) en \(3\) pasos}
 \vspace{-0.55em}
 \begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
 \column{0.55\textwidth}
@@ -433,10 +433,10 @@ p_{2/0}(2)=0\cdot\frac12+\frac12\cdot0+\frac12\cdot\frac12=\frac14
 \setlength{\belowdisplayshortskip}{2pt}
 \small
 \[
-p_{2/0}(3)=p_{0/0}\,p_{2/0}(2)+p_{1/0}\,p_{2/1}(2)+p_{2/0}\,p_{2/2}(2)
+p_{S/I}(3)=p_{I/I}\,p_{S/I}(2)+p_{V/I}\,p_{S/V}(2)+p_{S/I}\,p_{S/S}(2)
 \]
 \[
-p_{2/0}(3)=0\cdot\frac14+\frac12\cdot\frac13+\frac12\cdot\frac38=\frac{17}{48}\approx 0.354
+p_{S/I}(3)=0\cdot\frac14+\frac12\cdot\frac13+\frac12\cdot\frac38=\frac{17}{48}\approx 0.354
 \]
 \endgroup
 \vspace{-0.2em}
@@ -450,12 +450,12 @@ p_{2/0}(3)=0\cdot\frac14+\frac12\cdot\frac13+\frac12\cdot\frac38=\frac{17}{48}\a
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}[t]{Ejemplo: llegar a \(2\) desde \(0\) en \(3\) pasos \textemdash{} continuación}
+\begin{frame}[t]{Ejemplo: llegar a \(S\) desde \(I\) en \(3\) pasos \textemdash{} continuación}
 \begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
 \column{0.55\textwidth}
 \vspace{0.15em}
 {\small
-\(\frac{3}{8}=p_{2/2}(2)=[\M^2]_{2,2}\) es la probabilidad de ir de \(2\) a \(2\) en \emph{dos} pasos: entran varias trayectorias (por ejemplo \(2\!\to\!0\!\to\!2\) y \(2\!\to\!2\!\to\!2\)), y no debe confundirse con el lazo de un solo paso \(p_{2/2}=\frac12\) en el grafo.}
+\(\frac{3}{8}=p_{S/S}(2)=[\M^2]_{S,S}\) es la probabilidad de ir de \(S\) a \(S\) en \emph{dos} pasos: entran varias trayectorias (por ejemplo \(S\!\to\!I\!\to\!S\) y \(S\!\to\!S\!\to\!S\)), y no debe confundirse con el lazo de un solo paso \(p_{S/S}=\frac12\) en el grafo.}
 
 \vspace{0.45em}
 \keybox{Aumentar el número de pasos puede habilitar \warm{más trayectorias} y modificar la probabilidad total.}
@@ -591,13 +591,13 @@ f_{i/i}(n)=P(\text{primer retorno a } s_i \text{ en } n \text{ pasos}\mid S_t=s_
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}[t,shrink=2]{Ejemplo: recurrencia del símbolo \(0\)}
+\begin{frame}[t,shrink=2]{Ejemplo: recurrencia del estado \(I\)}
 \vspace{-0.4em}
-{\footnotesize\textit{Misma lógica que tiempos entre reapariciones en una traza de sesión.}\par}
+{\footnotesize\textit{Subconjunto RRSS de dos estados: \(I\) (impresión) y \(S\) (skip).}\par}
 \vspace{0.22em}
 \begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
 \column{0.48\textwidth}
-{\scriptsize Cadena de \textbf{dos estados} \(\{0,1\}\) (columna \(i\): actual; fila \(j\): siguiente).}
+{\scriptsize Cadena de \textbf{dos estados} \(\{I,S\}\) (columna \(i\): actual; fila \(j\): siguiente).}
 \vspace{0.12em}
 {\small
 \[
@@ -617,15 +617,15 @@ f_{i/i}(n)=P(\text{primer retorno a } s_i \text{ en } n \text{ pasos}\mid S_t=s_
 \small
 \[
 \begin{aligned}
-f_{0/0}(1)&=\tfrac14\\
-f_{0/0}(2)&=\tfrac34\\
-f_{0/0}(3)&=0
+f_{I/I}(1)&=\tfrac14\\
+f_{I/I}(2)&=\tfrac34\\
+f_{I/I}(3)&=0
 \end{aligned}
 \]
 \[
 \begin{aligned}
-F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
-\mu_{0/0}&=1\cdot\tfrac14+2\cdot\tfrac34=\tfrac74
+F_{I/I}&=\tfrac14+\tfrac34=1\\[0.2em]
+\mu_{I/I}&=1\cdot\tfrac14+2\cdot\tfrac34=\tfrac74
 \end{aligned}
 \]
 \endgroup
@@ -634,8 +634,8 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 \vspace{-0.1em}
 \begin{center}
 \begin{tikzpicture}[>=Latex,scale=0.8,transform shape]
-  \node[draw=CatNavy,circle,minimum size=8mm,fill=CatLight,thick] (s0) at (0,0) {$0$};
-  \node[draw=CatNavy,circle,minimum size=8mm,fill=CatLight,thick] (s1) at (2.2,0) {$1$};
+  \node[draw=CatNavy,circle,minimum size=8mm,fill=CatLight,thick] (s0) at (0,0) {$I$};
+  \node[draw=CatNavy,circle,minimum size=8mm,fill=CatLight,thick] (s1) at (2.2,0) {$S$};
   \draw[-{Latex[length=2.2mm]},CatBlue,thick,loop above,min distance=9mm]
     (s0) to node[pos=0.5,above,yshift=0.5pt,fill=white,inner sep=0.8pt,text=CatWarmDark] {\tiny \(\frac14\)} (s0);
   \draw[-{Latex[length=2.2mm]},CatBlue,thick] (s0) -- node[above,fill=white,inner sep=0.8pt,text=CatWarmDark] {\tiny \(\frac34\)} (s1);
@@ -652,7 +652,7 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
   xmin=0.5,xmax=3.5,
   xtick={1,2,3},
   xlabel={\(n\)},
-  ylabel={\(f_{0/0}(n)\)},
+  ylabel={\(f_{I/I}(n)\)},
   ytick={0,0.25,0.5,0.75},
   yticklabels={0,0.25,0.5,0.75},
   minor y tick num=0,
@@ -706,9 +706,9 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 \small
 \begin{itemize}\setlength{\itemsep}{0.1em}
   \item Generar una secuencia larga de símbolos.
-  \item Elegir un símbolo objetivo, por ejemplo \(0\).
+  \item Elegir un símbolo objetivo, por ejemplo \(I\).
   \item Detectar cuántos pasos pasan entre retornos sucesivos.
-  \item Acumular frecuencias para estimar \(f_{0/0}(n)\).
+  \item Acumular frecuencias para estimar \(f_{I/I}(n)\).
 \end{itemize}
 
 \vspace{0.2em}
@@ -719,7 +719,7 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 \vspace{-0.05em}
 \begin{tikzpicture}[>=Latex,scale=0.92,transform shape]
   \draw[CatNavy,thick] (0,0) -- (3.85,0);
-  \foreach \x/\txt in {0.15/0,0.78/1,1.41/2,2.04/0,2.67/1,3.3/0} {
+  \foreach \x/\txt in {0.15/I,0.78/V,1.41/S,2.04/I,2.67/V,3.3/I} {
     \node[draw=CatBlue,fill=CatLight,circle,minimum size=6mm] at (\x,0.72) {\scriptsize \txt};
     \draw[-{Latex[length=1.6mm]},CatBlue,thick] (\x,0.4) -- (\x,0.1);
   }
@@ -734,33 +734,32 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 
 % -------------------------------------------------
 \begin{frame}[t]{Notebook / Colab: del feed a las cuentas}
-\vspace{-0.12em}
-\footnotesize
-\begin{columns}[T,totalwidth=\textwidth]
-\column{0.56\textwidth}
+\vspace{-0.28em}
+\begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
+\column{0.59\textwidth}
 \begin{block}{Demo sugerida en vivo}
-\footnotesize
-\begin{enumerate}\setlength{\itemsep}{0.04em}
-  \item simular \textbf{sesiones} (\(I,V,L,S,E\); \textbf{misma convención que Fuentes I}),
+\scriptsize
+\begin{enumerate}\setlength{\itemsep}{0.02em}
+  \item simular \textbf{sesiones} (\(I,V,L,S,E\)) o reducida \(\{I,V,S\}\),
   \item estimar \(\M\) desde trazas (\(i\to j\), normalizar por origen),
-  \item \(\M^n\): llegada a like o abandono en \(n\) pasos,
+  \item \(\M^n\): like o abandono en \(n\) pasos,
   \item recurrencia / tiempos entre reapariciones,
-  \item autocorrelación y cruces (p.\,ej.\ duración vs.\ like).
+  \item autocorrelación y cruces (duración vs.\ like).
 \end{enumerate}
+\vspace{0.1em}
+{\scriptsize\emph{Unidad I--II:} mismas \(\M\), \(\Vt\), \(\Vs\); en Colab: llegadas, recurrencias y correlación. Contrastar feed completo y \(\{I,V,S\}\) de las cuentas a mano.}
 \end{block}
 
-\vspace{0.08em}
-{\scriptsize\keybox{\warm{Unidad I--II:} mismas \(\M\), \(\Vt\), \(\Vs\); acá llegadas, recurrencias y correlación. \textit{Logs} o biometría comportamental: mismo formalismo; RRSS ilustrativo.}}
-
 \column{0.38\textwidth}
+\vspace{0.05em}
 \begin{center}
 \IfFileExists{assets/fuentes_I_II_colab.png}{%
   \href{\ColabFuentesNotebookUrl}{%
-    \includegraphics[width=0.68\linewidth]{assets/fuentes_I_II_colab.png}%
+    \includegraphics[width=0.62\linewidth]{assets/fuentes_I_II_colab.png}%
   }%
 }{%
   \href{\ColabFuentesNotebookUrl}{%
-    \scalebox{0.88}{\qrplaceholder{QR Colab\\Fuentes II}}%
+    \scalebox{0.82}{\qrplaceholder{QR Colab\\Fuentes II}}%
   }%
 }
 \end{center}
@@ -783,7 +782,7 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 \end{itemize}
 
 \vspace{0.3em}
-\keybox{\scriptsize \warm{Visión / contenido visual:} media \(\approx\) brillo local; desvío \(\approx\) contraste. \warm{Sesión:} estados codificados \(\Rightarrow\) nivel y variabilidad de la trayectoria.}
+\keybox{\scriptsize \warm{Visión / contenido visual:} media \(\approx\) brillo local; desvío \(\approx\) contraste. \warm{Sesión:} si codificamos \(I,V,S\) como \(0,1,2\), la media y el desvío resumen nivel y variabilidad de la trayectoria.}
 
 \column{0.48\textwidth}
 \vspace{-0.08em}
@@ -795,8 +794,8 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
     xmin=-0.5,xmax=2.5,
     ymin=0,ymax=0.52,
     xtick={0,1,2},
-    xticklabels={0,1,2},
-    xlabel={símbolo},
+    xticklabels={I,V,S},
+    xlabel={estado},
     ylabel={probabilidad},
     ytick={0,0.1,0.2,0.3,0.4},
     minor y tick num=0,
