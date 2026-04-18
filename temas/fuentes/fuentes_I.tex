@@ -162,12 +162,13 @@
 \scriptsize
 \begin{itemize}
   \item Secuencias de pedido, sugerencia, corrección, aceptación, error, reintento.
+  \item Mismo marco que el feed: \warm{eventos} en orden que podemos modelar como fuente.
 \end{itemize}
 \end{block}
 \end{columns}
 
 \vspace{0.55em}
-{\centering\small\keybox{Nos permiten estudiar \warm{secuencias probabilísticas}.}}
+{\centering\small\keybox{Nos permiten estudiar \warm{secuencias probabilísticas} en productos reales.}}
 \end{frame}
 
 % -------------------------------------------------
@@ -265,16 +266,17 @@
 \begin{frame}{\textquestiondown Qué puede modelarse como fuente de información?}
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.56\textwidth}
-\begin{itemize}
+\small
+\begin{itemize}\setlength{\itemsep}{0.08em}
   \item contenido textual y modelos de lenguaje
   \item audio, voz y señales acústicas
-  \item contenido visual y visión computacional
-  \item video y streaming
-  \item telemetría, sensores y observabilidad (salud, clima, satélites, \textit{logs})
+  \item contenido visual, visión computacional, video y recomendación
+  \item telemetría, \textit{logs}, sensores y observabilidad (salud, clima, satélites)
+  \item identidad digital y biometría comportamental (tecleo, gestos, verificación)
 \end{itemize}
 
-\vspace{0.35em}
-{\small\keybox{\warm{Idea clave:} no nos interesa la semántica del mensaje, sino la \warm{estructura probabilística} de sus emisiones. Incluye desde \warm{feeds} hasta \warm{logs} de sistemas.}}
+\vspace{0.28em}
+{\scriptsize\keybox{\warm{Idea clave:} la \warm{estructura probabilística} de las emisiones; desde \warm{feeds} hasta \warm{logs}.}}
 
 \column{0.40\textwidth}
 \begin{center}
@@ -316,7 +318,7 @@
 \end{itemize}
 
 \vspace{0.35em}
-\keybox{Si conocemos esas probabilidades, podemos \warm{modelar} la fuente y \warm{simularla} en Python (la misma idea que en el feed).}
+\keybox{Si conocemos esas probabilidades, podemos \warm{modelar} la fuente y \warm{simularla} en Python (la misma idea que en el feed). En Fuentes II preguntamos por \warm{llegadas}, \warm{retornos} y \warm{correlación} sobre la misma clase de cadena.}
 
 \column{0.38\textwidth}
 \begin{center}
@@ -343,12 +345,12 @@
 
 \column{0.32\textwidth}
 \begin{block}{Telemetría y salud}
-\small ECG o respiración como serie temporal; \warm{telemetría} biomédica con regularidades en el tiempo.
+\small ECG o respiración: \warm{comportamiento secuencial} y métricas en el tiempo; \warm{telemetría} biomédica.
 \end{block}
 
 \column{0.32\textwidth}
 \begin{block}{Visual y video}
-\small \warm{Contenido visual:} correlación espacial entre píxeles; \warm{video:} continuidad entre cuadros.
+\small \warm{Contenido visual} y cadena espacio-temporal; \warm{video} y recomendación: continuidad entre cuadros.
 \end{block}
 \end{columns}
 
@@ -662,6 +664,9 @@ p_t(s_0)\\ p_t(s_1)\\ p_t(s_2)
   \item \textbf{Experimentar} con \(\M\) (p.\,ej.\ más \texttt{exit} tras \texttt{skip}) y observar \(\bm{V}^{\ast}\).
 \end{enumerate}
 \vspace{0.2em}
+{\scriptsize\itshape Continúa en Fuentes II: \(\M^n\), primera llegada, recurrencia y correlación sobre trayectorias.}
+\vspace{0.15em}
+
 {\scriptsize\itshape Puente: \warm{analítico} \(\leftrightarrow\) \warm{sesiones sintéticas}.}
 \end{block}
 
@@ -688,7 +693,7 @@ p_t(s_0)\\ p_t(s_1)\\ p_t(s_2)
 \scriptsize
 \begin{itemize}
   \item una fuente puede modelarse como proceso estocástico;
-  \item las \warm{secuencias de uso} en productos digitales son un caso directo (feed, telemetría, \textit{logs});
+  \item las \warm{secuencias de uso} en productos digitales son un caso directo (feed, telemetría, \textit{logs}, verificación comportamental);
   \item sin memoria y con memoria no son lo mismo;
   \item una cadena de Markov se describe con una matriz de transición;
   \item los vectores de estado muestran la evolución temporal;
@@ -697,9 +702,8 @@ p_t(s_0)\\ p_t(s_1)\\ p_t(s_2)
 \end{itemize}
 \end{block}
 
-\vspace{0.35em}
-{\small\keybox{\warm{Puente a Fuentes II:} además de saber cómo evoluciona la fuente,\\
-queremos medir cuánto tarda en \warm{llegar}, \warm{volver} y \warm{acoplarse}.}}
+\vspace{0.2em}
+{\small\keybox{\warm{Puente a Fuentes II:} además de \(\Vt\) y \(\Vs\), \warm{llegar}, \warm{volver}, \warm{correlacionar} y \warm{acoplarse}.}}
 \end{frame}
 
 \end{document}

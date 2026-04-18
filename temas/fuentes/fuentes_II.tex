@@ -223,7 +223,7 @@
 \end{columns}
 
 \vspace{0.55em}
-\keybox{\small Misma pregunta en ambos casos: cómo evoluciona una \warm{secuencia de estados} y qué podemos predecir sobre \warm{llegadas}, \warm{retornos} y \warm{dependencia temporal}.}
+\keybox{\small Misma pregunta en ambos casos: cómo evoluciona una \warm{secuencia de estados} y qué podemos predecir sobre \warm{llegadas}, \warm{retornos} y \warm{dependencia temporal}. \textit{Unidad con Fuentes I:} misma convención de \(\M\) y mismos objetos \(\Vt\), \(\Vs\).}
 \end{frame}
 
 % -------------------------------------------------
@@ -235,7 +235,7 @@
   \item Preguntas típicas:
   \begin{itemize}\setlength{\itemsep}{0.12em}\scriptsize
     \item \textquestiondown Probabilidad de interacción positiva tras \(n\) pasos; \textquestiondown cuándo ocurre \emph{por primera vez}?
-    \item \textquestiondown Cuándo \emph{vuelve} un comportamiento (p.\,ej.\ skip); \textquestiondown qué \emph{persiste}? \textquestiondown Relación entre señales (vista, like)?
+    \item \textquestiondown Cuándo \emph{vuelve} un comportamiento (p.\,ej.\ skip); \textquestiondown qué \emph{persiste}? \textquestiondown Acople entre indicadores codificados (p.\,ej.\ vista, like)?
   \end{itemize}
 \end{itemize}
 \end{frame}
@@ -290,24 +290,26 @@ p_{j/i}\approx\frac{\#\text{transiciones } i\to j}{\#\text{apariciones de } i}
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}{Del feed al formalismo: lo que ya sabemos}
+\begin{frame}[t]{Del feed al formalismo: lo que ya sabemos}
+\vspace{-0.15em}
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.58\textwidth}
-\begin{itemize}
+\small
+\begin{itemize}\setlength{\itemsep}{0.12em}
   \item una fuente markoviana se describe con una matriz de transición \(\M\),
   \item el vector de estado \(\Vt\) permite seguir la evolución temporal,
   \item el estado estacionario \(\Vs\) resume el comportamiento de largo plazo.
 \end{itemize}
 
-\vspace{0.45em}
-\keybox{En esta clase damos un paso más: medir cuánto tarda la fuente en \warm{llegar}, \warm{volver} y \warm{acoplarse} --- el mismo lenguaje para sesiones o para símbolos abstractos.}
+\vspace{0.2em}
+{\scriptsize\keybox{Paso siguiente: \warm{llegar}, \warm{volver} y \warm{acoplarse} --- mismo marco que en Fuentes I (sesiones o símbolos abstractos).}}
 
 \column{0.36\textwidth}
 \begin{center}
-\begin{tikzpicture}[>=Latex,node distance=1.2cm]
-  \node[draw=CatNavy,rounded corners=3pt,fill=CatLight,minimum width=2.7cm,minimum height=0.72cm] (m) {Matriz \(\M\)};
-  \node[draw=CatBlue,rounded corners=3pt,fill=white,minimum width=2.7cm,minimum height=0.72cm,below=of m] (v) {Vectores \(\Vt\)};
-  \node[draw=CatNavy,rounded corners=3pt,fill=CatLight,minimum width=2.7cm,minimum height=0.72cm,below=of v] (s) {Estado \(\Vs\)};
+\begin{tikzpicture}[>=Latex,node distance=0.95cm]
+  \node[draw=CatNavy,rounded corners=3pt,fill=CatLight,minimum width=2.55cm,minimum height=0.62cm,font=\small] (m) {Matriz \(\M\)};
+  \node[draw=CatBlue,rounded corners=3pt,fill=white,minimum width=2.55cm,minimum height=0.62cm,below=of m,font=\small] (v) {Vectores \(\Vt\)};
+  \node[draw=CatNavy,rounded corners=3pt,fill=CatLight,minimum width=2.55cm,minimum height=0.62cm,below=of v,font=\small] (s) {Estado \(\Vs\)};
   \draw[-{Latex[length=2.5mm]},CatBlue,thick] (m.south) -- (v.north);
   \draw[-{Latex[length=2.5mm]},CatBlue,thick] (v.south) -- (s.north);
 \end{tikzpicture}
@@ -528,30 +530,30 @@ f_{j/i}(n)=P(\text{primera llegada a } s_j \text{ en } n \text{ pasos}\mid S_t=s
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}{Relación entre \(p\) y \(f\)}
-\small
+\begin{frame}[t]{Relación entre \(p\) y \(f\)}
+\vspace{-0.12em}
+\begingroup
+\footnotesize
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
 \[
 p_{j/i}(1)=f_{j/i}(1)
 \]
-
-\vspace{0.25em}
 \[
 f_{j/i}(2)=p_{j/i}(2)-f_{j/i}(1)\,p_{j/j}(1)
 \]
-
-\vspace{0.25em}
 \[
 f_{j/i}(3)=p_{j/i}(3)-f_{j/i}(1)\,p_{j/j}(2)-f_{j/i}(2)\,p_{j/j}(1)
 \]
-
-\vspace{0.45em}
-\keybox{La idea es restar los casos en los que la fuente \warm{ya había llegado antes}.\\
-\warm{RRSS:} hay que excluir sesiones que ya pasaron por el objetivo antes del paso \(n\).}
-
-\vspace{0.35em}
+\vspace{0.12em}
+{\scriptsize\keybox{Restar casos en que la fuente \warm{ya había llegado}. \warm{RRSS:} excluir sesiones que pasaron por el objetivo antes del paso \(n\).}}
+\vspace{0.12em}
 \[
 f_{j/i}(n)=p_{j/i}(n)-\sum_{k=1}^{n-1} f_{j/i}(k)\,p_{j/j}(n-k)
 \]
+\endgroup
 \end{frame}
 
 % -------------------------------------------------
@@ -589,10 +591,10 @@ f_{i/i}(n)=P(\text{primer retorno a } s_i \text{ en } n \text{ pasos}\mid S_t=s_
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}[t,shrink=3]{Ejemplo: recurrencia del símbolo \(0\)}
-\vspace{-0.35em}
-{\small\textit{Misma lógica que tiempos entre reapariciones de un evento en una traza de sesión.}\par}
-\vspace{0.35em}
+\begin{frame}[t,shrink=2]{Ejemplo: recurrencia del símbolo \(0\)}
+\vspace{-0.4em}
+{\footnotesize\textit{Misma lógica que tiempos entre reapariciones en una traza de sesión.}\par}
+\vspace{0.22em}
 \begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
 \column{0.48\textwidth}
 {\scriptsize Cadena de \textbf{dos estados} \(\{0,1\}\) (columna \(i\): actual; fila \(j\): siguiente).}
@@ -629,23 +631,23 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 \endgroup
 
 \column{0.46\textwidth}
-\vspace{-0.05em}
+\vspace{-0.1em}
 \begin{center}
-\begin{tikzpicture}[>=Latex,scale=0.88,transform shape]
-  \node[draw=CatNavy,circle,minimum size=8.5mm,fill=CatLight,thick] (s0) at (0,0) {$0$};
-  \node[draw=CatNavy,circle,minimum size=8.5mm,fill=CatLight,thick] (s1) at (2.35,0) {$1$};
-  \draw[-{Latex[length=2.2mm]},CatBlue,thick,loop above,min distance=10mm]
-    (s0) to node[pos=0.5,above,yshift=1pt,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(\frac14\)} (s0);
-  \draw[-{Latex[length=2.2mm]},CatBlue,thick] (s0) -- node[above,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(\frac34\)} (s1);
+\begin{tikzpicture}[>=Latex,scale=0.8,transform shape]
+  \node[draw=CatNavy,circle,minimum size=8mm,fill=CatLight,thick] (s0) at (0,0) {$0$};
+  \node[draw=CatNavy,circle,minimum size=8mm,fill=CatLight,thick] (s1) at (2.2,0) {$1$};
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick,loop above,min distance=9mm]
+    (s0) to node[pos=0.5,above,yshift=0.5pt,fill=white,inner sep=0.8pt,text=CatWarmDark] {\tiny \(\frac14\)} (s0);
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick] (s0) -- node[above,fill=white,inner sep=0.8pt,text=CatWarmDark] {\tiny \(\frac34\)} (s1);
   \draw[-{Latex[length=2.2mm]},CatBlue,thick,bend left=18]
-    (s1) to node[below,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(1\)} (s0);
+    (s1) to node[below,fill=white,inner sep=0.8pt,text=CatWarmDark] {\tiny \(1\)} (s0);
 \end{tikzpicture}
 
-\vspace{0.18em}
+\vspace{0.35em}
 \begin{tikzpicture}
 \begin{axis}[
-  width=0.92\linewidth,
-  height=4.5cm,
+  width=0.9\linewidth,
+  height=3.15cm,
   ymin=0,ymax=0.9,
   xmin=0.5,xmax=3.5,
   xtick={1,2,3},
@@ -697,61 +699,64 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}{Primera recurrencia por muestreo computacional}
+\begin{frame}[t]{Primera recurrencia por muestreo computacional}
+\vspace{-0.12em}
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.56\textwidth}
-\begin{itemize}
+\small
+\begin{itemize}\setlength{\itemsep}{0.1em}
   \item Generar una secuencia larga de símbolos.
   \item Elegir un símbolo objetivo, por ejemplo \(0\).
   \item Detectar cuántos pasos pasan entre retornos sucesivos.
   \item Acumular frecuencias para estimar \(f_{0/0}(n)\).
 \end{itemize}
 
-\vspace{0.45em}
-\keybox{La simulación reemplaza una cuenta larga por una idea concreta: \warm{contar retornos} y observar convergencia.\\
-\warm{Datos:} medir \emph{gaps} entre eventos en logs o en trazas simuladas.}
+\vspace{0.2em}
+{\scriptsize\keybox{\warm{Simulación:} \warm{contar retornos} y ver convergencia. \warm{Datos:} \emph{gaps} entre eventos en \textit{logs} o trazas simuladas.}}
 
 \column{0.38\textwidth}
 \begin{center}
-\begin{tikzpicture}[>=Latex]
-  \draw[CatNavy,thick] (0,0) -- (4.1,0);
-  \foreach \x/\txt in {0.2/0,0.9/1,1.6/2,2.3/0,3.0/1,3.7/0} {
-    \node[draw=CatBlue,fill=CatLight,circle,minimum size=6.5mm] at (\x,0.8) {\scriptsize \txt};
-    \draw[-{Latex[length=1.7mm]},CatBlue,thick] (\x,0.45) -- (\x,0.12);
+\vspace{-0.05em}
+\begin{tikzpicture}[>=Latex,scale=0.92,transform shape]
+  \draw[CatNavy,thick] (0,0) -- (3.85,0);
+  \foreach \x/\txt in {0.15/0,0.78/1,1.41/2,2.04/0,2.67/1,3.3/0} {
+    \node[draw=CatBlue,fill=CatLight,circle,minimum size=6mm] at (\x,0.72) {\scriptsize \txt};
+    \draw[-{Latex[length=1.6mm]},CatBlue,thick] (\x,0.4) -- (\x,0.1);
   }
-  \draw[CatWarmDark,very thick,<->] (0.2,1.35) -- (2.3,1.35);
-  \draw[CatWarmDark,very thick,<->] (2.3,1.35) -- (3.7,1.35);
-  \node[text=CatWarmDark] at (1.25,1.62) {\scriptsize \(n=3\)};
-  \node[text=CatWarmDark] at (3.0,1.62) {\scriptsize \(n=2\)};
+  \draw[CatWarmDark,very thick,<->] (0.15,1.12) -- (2.04,1.12);
+  \draw[CatWarmDark,very thick,<->] (2.04,1.12) -- (3.3,1.12);
+  \node[text=CatWarmDark,font=\scriptsize] at (1.1,1.32) {\(n=3\)};
+  \node[text=CatWarmDark,font=\scriptsize] at (2.67,1.32) {\(n=2\)};
 \end{tikzpicture}
 \end{center}
 \end{columns}
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}[t,shrink=6]{Notebook / Colab: del feed a las cuentas}
-\small
+\begin{frame}[t]{Notebook / Colab: del feed a las cuentas}
+\vspace{-0.12em}
+\footnotesize
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.56\textwidth}
 \begin{block}{Demo sugerida en vivo}
-\scriptsize
-\begin{enumerate}\setlength{\itemsep}{0.08em}
-  \item simular \textbf{sesiones} (p.\,ej.\ estados \(I,V,L,S,E\)),
+\footnotesize
+\begin{enumerate}\setlength{\itemsep}{0.04em}
+  \item simular \textbf{sesiones} (\(I,V,L,S,E\); \textbf{misma convención que Fuentes I}),
   \item estimar \(\M\) desde trazas (\(i\to j\), normalizar por origen),
   \item \(\M^n\): llegada a like o abandono en \(n\) pasos,
-  \item recurrencia / tiempos entre reapariciones por simulación,
-  \item autocorrelación simple de la sesión codificada (y cruces con otra señal).
+  \item recurrencia / tiempos entre reapariciones,
+  \item autocorrelación y cruces (p.\,ej.\ duración vs.\ like).
 \end{enumerate}
 \end{block}
 
-\vspace{0.15em}
-\keybox{\scriptsize Hilo RRSS \warm{ilustrativo}: mismas definiciones, rutinas cortas en Python. El grafo motivacional usa valores plausibles; en Colab se cambia \(\M\) y se contrasta con datos simulados.}
+\vspace{0.08em}
+{\scriptsize\keybox{\warm{Unidad I--II:} mismas \(\M\), \(\Vt\), \(\Vs\); acá llegadas, recurrencias y correlación. \textit{Logs} o biometría comportamental: mismo formalismo; RRSS ilustrativo.}}
 
 \column{0.38\textwidth}
 \begin{center}
 \IfFileExists{assets/fuentes_I_II_colab.png}{%
   \href{\ColabFuentesNotebookUrl}{%
-    \includegraphics[width=0.74\linewidth]{assets/fuentes_I_II_colab.png}%
+    \includegraphics[width=0.68\linewidth]{assets/fuentes_I_II_colab.png}%
   }%
 }{%
   \href{\ColabFuentesNotebookUrl}{%
@@ -778,7 +783,7 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 \end{itemize}
 
 \vspace{0.3em}
-\keybox{\scriptsize \warm{Imágenes:} media \(\approx\) brillo; desvío \(\approx\) dispersión. \warm{Sesión:} estados codificados \(\Rightarrow\) nivel y variabilidad de la trayectoria.}
+\keybox{\scriptsize \warm{Visión / contenido visual:} media \(\approx\) brillo local; desvío \(\approx\) contraste. \warm{Sesión:} estados codificados \(\Rightarrow\) nivel y variabilidad de la trayectoria.}
 
 \column{0.48\textwidth}
 \vspace{-0.08em}
@@ -833,33 +838,35 @@ F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}{Autocorrelación: idea visual}
+\begin{frame}[t]{Autocorrelación: idea visual}
+\vspace{-0.15em}
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.56\textwidth}
+\begingroup
+\footnotesize
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
 \[
 R_X(\tau)=E[X_t\,X_{t+\tau}]
 \]
-
-\vspace{0.35em}
 \[
 C_X(\tau)=E[(X_t-\mu)(X_{t+\tau}-\mu)]
 \]
-
-\vspace{0.35em}
 \[
 \rho_X(\tau)=\frac{C_X(\tau)}{\sigma^2}
 \]
+\endgroup
 
-\vspace{0.45em}
-\keybox{\warm{Interpretación:} mide cuánto se parece la fuente a sí misma cuando la observamos con un corrimiento temporal \(\tau\).\\
-\warm{RRSS:} persistencia del engagement (o del desinterés) a lo largo de la sesión.}
+\vspace{0.12em}
+{\scriptsize\keybox{\warm{Interpretación:} similitud de la fuente consigo misma al desplazar \(\tau\). \warm{RRSS:} persistencia de engagement o desinterés en la sesión.}}
 
 \column{0.38\textwidth}
 \begin{center}
+\vspace{-0.05em}
 \begin{tikzpicture}
 \begin{axis}[
-  width=0.92\linewidth,
-  height=0.5\linewidth,
+  width=0.9\linewidth,
+  height=2.85cm,
   xmin=-0.5,xmax=6.5,
   ymin=-0.1,ymax=1.05,
   xtick={0,1,2,3,4,5,6},
@@ -891,56 +898,57 @@ C_X(\tau)=E[(X_t-\mu)(X_{t+\tau}-\mu)]
 
 \vspace{0.55em}
 \keybox{Valores altos de correlación indican mayor \warm{acople} entre dos fuentes.\\
-\warm{RRSS:} relación entre dos señales del comportamiento (p.\,ej.\ tiempo de visualización codificado y ocurrencia de like).}
+\warm{RRSS:} acople entre dos codificaciones del comportamiento (p.\,ej.\ duración de vista y ocurrencia de like).}
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}{Aplicaciones}
+\begin{frame}[t]{Aplicaciones}
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.58\textwidth}
-\begin{itemize}
-  \item feeds, recomendación y productos con sesiones de usuario,
-  \item asistentes y flujos de trabajo asistido por software,
-  \item reconocimiento de patrones,
-  \item registración y fusión de imágenes,
-  \item identificación biométrica,
-  \item análisis de señales,
-  \item procesos económicos, sociales y ambientales.
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{0.12em}
+  \item \warm{Feed} y sesiones (eje de la unidad); asistentes y copilotos.
+  \item Métricas de producto, funnels y reconocimiento de patrones.
+  \item Visión computacional, contenido visual y video.
+  \item Identidad digital y biometría comportamental (interacción, verificación).
+  \item Telemetría, \textit{logs}, sensores; plataformas y sistemas instrumentados.
 \end{itemize}
 
-\vspace{0.45em}
-\keybox{El lenguaje de transición, recurrencia y correlación no es sólo teórico: aparece en muchos problemas reales de ingeniería.}
+\vspace{0.25em}
+\keybox{\scriptsize El \warm{feed} ordena la intuición; lo demás es \warm{transferencia} del mismo formalismo.}
 
 \column{0.34\textwidth}
 \begin{center}
-\begin{tikzpicture}[node distance=0.6cm]
-  \node[draw=CatNavy,rounded corners=3pt,fill=CatLight,minimum width=2.5cm,minimum height=0.68cm] (a) {imágenes};
-  \node[draw=CatBlue,rounded corners=3pt,fill=white,minimum width=2.5cm,minimum height=0.68cm,below=of a] (b) {biometría};
-  \node[draw=CatNavy,rounded corners=3pt,fill=CatLight,minimum width=2.5cm,minimum height=0.68cm,below=of b] (c) {señales};
-  \node[draw=CatBlue,rounded corners=3pt,fill=white,minimum width=2.5cm,minimum height=0.68cm,below=of c] (d) {series temporales};
-\end{tikzpicture}
+\scalebox{0.92}{%
+\begin{tikzpicture}[node distance=0.5cm]
+  \node[draw=CatNavy,rounded corners=3pt,fill=CatLight,minimum width=2.55cm,minimum height=0.62cm,font=\scriptsize] (a) {Visual / video};
+  \node[draw=CatBlue,rounded corners=3pt,fill=white,minimum width=2.55cm,minimum height=0.65cm,below=of a,font=\scriptsize] (b) {Identidad comp.};
+  \node[draw=CatNavy,rounded corners=3pt,fill=CatLight,minimum width=2.55cm,minimum height=0.65cm,below=of b,font=\scriptsize] (c) {Telemetría};
+  \node[draw=CatBlue,rounded corners=3pt,fill=white,minimum width=2.55cm,minimum height=0.62cm,below=of c,font=\scriptsize] (d) {Sesiones / métricas};
+\end{tikzpicture}%
+}
 \end{center}
 \end{columns}
 \end{frame}
 
 % -------------------------------------------------
-\begin{frame}{Cierre}
+\begin{frame}[t]{Cierre}
+\vspace{-0.2em}
 \small
 \begin{block}{Qué nos llevamos de esta clase}
-\scriptsize
-\begin{itemize}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{0.08em}
   \item la transición en \(n\) pasos describe qué puede pasar después de \(n\) emisiones;
   \item la primera transición y la primera recurrencia refinan esa idea;
   \item las medias de espera resumen tiempos típicos de llegada y retorno;
   \item la simulación permite estimar estas cantidades en forma directa;
   \item media, desvío y correlación ayudan a describir el comportamiento global y el acople;
-  \item el caso del feed al inicio es \emph{motivación}: el formalismo aplica a cualquier fuente markoviana bien definida.
+  \item el \warm{caso RRSS} es el \emph{hilo} de la unidad Fuentes I--II; el formalismo aplica a cualquier fuente markoviana bien definida.
 \end{itemize}
 \end{block}
 
-\vspace{0.35em}
-{\small\keybox{\warm{Mensaje final:} ahora ya no sólo podemos describir una fuente markoviana,\\
-también podemos analizar \warm{sus tiempos característicos} y \warm{sus dependencias temporales}.}}
+\vspace{0.18em}
+{\footnotesize\keybox{\warm{Mensaje final:} describimos la fuente y además analizamos \warm{tiempos característicos} y \warm{dependencias temporales}.}}
 \end{frame}
 
 \end{document}
