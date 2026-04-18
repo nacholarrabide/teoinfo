@@ -1,0 +1,26 @@
+---
+description: Qué versionar vs qué ignorar; cómo construir
+alwaysApply: true
+---
+
+# Proyecto: build, artefactos y versionado
+
+## Qué va al repo
+
+- **Sí**: `.tex`, imágenes, notebooks `.ipynb` bajo `temas/*/notebooks/`, `Makefile`, `build.sh`, `clean.sh`, `README.md`, `.vscode/`, `.cursor/`, carpetas `temas/*/assets/` cuando haya material.
+- **No**: `build/` ni artefactos LaTeX (aux/log/nav/snm/toc/synctex).
+
+## Fuentes y build
+
+- Los decks viven en `temas/<tema>/*.tex` (excepto `temas/_plantilla/`, reservada a plantillas).
+- `make build` compila todos esos `.tex`.
+- `make one TEX=...` compila un solo archivo.
+- La salida se escribe en `build/<misma-ruta-que-el-.tex>/` (espejo bajo `build/`).
+
+## QR / assets opcionales
+
+Cuando un asset puede no existir en todos los entornos, preferir inclusión condicional:
+
+```tex
+\IfFileExists{assets/archivo.png}{\includegraphics{assets/archivo.png}}{<placeholder>}
+```

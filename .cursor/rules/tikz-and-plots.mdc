@@ -1,0 +1,27 @@
+---
+description: Guías TikZ/pgfplots para slides limpios
+globs: "**/*.tex"
+alwaysApply: false
+---
+
+# TikZ / pgfplots – guías para slides limpios
+
+## TikZ (diagramas)
+
+- Preferir `positioning` (layout relativo) en vez de coordenadas “a mano”.
+- Para flechas curvas, usar `to[out=...,in=...]`.
+- Para que un diagrama siempre entre en una columna: envolver con
+  - `\resizebox{0.98\linewidth}{!}{...}`.
+
+## Etiquetas de arcos (grafos)
+
+- Usar `pos=...` + `above/below/left/right` y `sloped` cuando corresponda.
+- Fondo blanco chico para legibilidad:
+  - `fill=white, inner sep=1.2pt`
+
+## pgfplots (gráficos)
+
+- Definir ticks explícitos cuando el eje muestre marcas no deseadas:
+  - ejemplo: `xtick={0,1,2,3,4,5,6}`
+- Ajustar `height` y fuente de leyenda si el frame queda alto.
+

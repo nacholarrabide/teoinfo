@@ -1,0 +1,21 @@
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# LaTeX / Beamer artifacts (in case they appear outside build/)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+

@@ -1,0 +1,807 @@
+
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% -------------------------------------------------
+% Idioma y tipografía
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{multicol}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usefonttheme{professionalfonts}
+
+% Menos cortes con guión en líneas cortas (columnas Beamer): preferir espacio entre palabras.
+\hyphenpenalty=8000
+\exhyphenpenalty=8000
+\emergencystretch=3em
+
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.misc,shapes.geometric}
+
+% -------------------------------------------------
+% Paleta inspirada en la cátedra
+% -------------------------------------------------
+\definecolor{CatNavy}{RGB}{18,63,128}
+\definecolor{CatBlue}{RGB}{48,100,176}
+\definecolor{CatSky}{RGB}{88,150,220}
+\definecolor{CatLight}{RGB}{235,242,251}
+\definecolor{CatPanel}{RGB}{241,243,247}
+\definecolor{CatWarm}{RGB}{191,132,59}
+\definecolor{CatWarmDark}{RGB}{145,98,37}
+\definecolor{CatText}{RGB}{58,62,70}
+\definecolor{CatMuted}{RGB}{110,120,135}
+
+% -------------------------------------------------
+% Estilo general
+% -------------------------------------------------
+\setbeamercolor{normal text}{fg=CatText,bg=white}
+\setbeamercolor{structure}{fg=CatNavy}
+\setbeamercolor{frametitle}{fg=white,bg=CatNavy}
+\setbeamercolor{title}{fg=white,bg=CatNavy}
+\setbeamercolor{block title}{fg=white,bg=CatNavy}
+\setbeamercolor{block body}{fg=CatText,bg=CatPanel}
+\setbeamercolor{alerted text}{fg=CatWarmDark}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{CatNavy}\large$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{CatBlue}\small$\blacktriangleright$}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamerfont{block body}{size=\small}
+
+\setbeamercolor{headline info}{fg=white,bg=CatNavy}
+
+\setbeamertemplate{headline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[CatNavy] (current page.north west) rectangle ([yshift=-0.48cm]current page.north east);
+    \fill[CatBlue] ([yshift=-0.48cm]current page.north west) rectangle ([yshift=-0.87cm]current page.north east);
+  \end{tikzpicture}%
+  \vspace{0.87cm}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.1ex,sep=0pt,leftskip=0.8em,rightskip=0.8em]{headline info}
+    \scriptsize Teoría de la Información
+    \hfill \scriptsize Ingeniería de Sistemas \hspace{0.8em} \scriptsize \insertframenumber
+  \end{beamercolorbox}
+  \vspace{0.2cm}
+}
+
+\setbeamertemplate{footline}{%
+}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{-0.18cm}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.15ex,dp=1.2ex,leftskip=0.8em]{frametitle}
+    \large\bfseries \insertframetitle
+  \end{beamercolorbox}
+  \vspace{0.28cm}
+}
+
+\hfuzz=6pt
+\vfuzz=2pt
+
+% -------------------------------------------------
+% Macros
+% -------------------------------------------------
+\newcommand{\Vt}{\bm{V}_t}
+\newcommand{\Vs}{\bm{V}^{\ast}}
+\newcommand{\M}{\bm{M}}
+\newcommand{\keybox}[1]{%
+  \begin{tikzpicture}
+    \node[fill=CatLight,rounded corners=4pt,inner sep=8pt,text width=\dimexpr\linewidth-16pt\relax,align=left] {#1};
+  \end{tikzpicture}}
+\newcommand{\warm}[1]{\textcolor{CatWarmDark}{\textbf{#1}}}
+
+% Misma cadena de 3 estados que en Fuentes I (sin leyenda ni trayectoria resaltada).
+\newcommand{\FuentesIIGrafoTresEstadosPlano}{%
+\begin{tikzpicture}[>=Latex,scale=0.74,transform shape]
+  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s0) at (0,1.05) {$0$};
+  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s1) at (3.05,1.05) {$1$};
+  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s2) at (1.525,-1.42) {$2$};
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=15]
+    (s0) to node[pos=0.5,above,sloped,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/2\)} (s1);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=15]
+    (s1) to node[pos=0.5,below,sloped,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(2/3\)} (s0);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=24]
+    (s0) to node[pos=0.42,left,xshift=-1.5pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/2\)} (s2);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=24]
+    (s2) to node[pos=0.42,right,xshift=1.5pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/4\)} (s0);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=16]
+    (s2) to node[pos=0.62,below,sloped,fill=white,inner sep=1.6pt,text=CatWarmDark,yshift=-1pt] {\scriptsize \(1/4\)} (s1);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,loop above,min distance=14mm]
+    (s1) to node[pos=0.5,above,yshift=1pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/3\)} (s1);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,loop below,min distance=14mm]
+    (s2) to node[pos=0.5,below,yshift=-2.5pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/2\)} (s2);
+\end{tikzpicture}%
+}
+
+\newcommand{\qrplaceholder}[1]{%
+\begin{tikzpicture}
+  \node[draw=CatWarm,rounded corners=4pt,dashed,very thick,minimum width=2.4cm,minimum height=2.4cm,fill=white] (q) {};
+  \draw[CatWarm,thick] ($(q.north west)+(0.2,-0.2)$) rectangle ($(q.south east)+(-0.2,0.2)$);
+  \draw[CatWarm,thick] ($(q.north west)+(0.38,-0.38)$) -- ($(q.south east)+(-0.38,0.38)$);
+  \draw[CatWarm,thick] ($(q.south west)+(0.38,0.38)$) -- ($(q.north east)+(-0.38,-0.38)$);
+  \node[below=0.18cm of q,text=CatWarmDark,align=center,font=\scriptsize\bfseries] {#1};
+\end{tikzpicture}}
+
+% Notebook compartido (Fuentes I/II); enlace clickeable en el QR del slide Colab.
+\newcommand{\ColabFuentesNotebookUrl}{https://colab.research.google.com/drive/1vSmRT_vKDVkcq3xZvi_AFXNv5v_O2nPl\#scrollTo=WQ8sf4frpnuX}
+
+\title{Fuentes de Información II}
+\subtitle{Transición, recurrencia y acople temporal}
+\author{}
+\date{}
+
+\begin{document}
+
+% -------------------------------------------------
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[CatNavy] (current page.south west) rectangle (current page.north east);
+  \fill[CatBlue] ([yshift=-0.62cm]current page.north west) rectangle ([yshift=-1.02cm]current page.north east);
+\end{tikzpicture}
+
+\vspace{1.6cm}
+{\color{white}\Huge\bfseries Fuentes de Información II}
+
+\vspace{0.35cm}
+{\color{white}\Large Transición, recurrencia y acople temporal}
+
+\vspace{0.85cm}
+{\color{white}\large Ingeniería de Sistemas}
+
+\vfill
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=2.1cm]
+  \node[draw=white,rounded corners=3pt,minimum width=2.8cm,minimum height=0.85cm,text=white] (f) {Fuente};
+  \node[draw=white,rounded corners=3pt,minimum width=2.8cm,minimum height=0.85cm,text=white,right=2.0cm of f] (s) {Transiciones};
+  \draw[-{Latex[length=3mm]},white,very thick,shorten >=1pt,shorten <=1pt] (f.east) -- (s.west);
+  \node[text=white,below=0.55cm of $(f)!0.5!(s)$] {\small llegar, volver, correlacionar};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Punto de partida: lo que ya sabemos}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.58\textwidth}
+\begin{itemize}
+  \item una fuente markoviana se describe con una matriz de transición \(\M\),
+  \item el vector de estado \(\Vt\) permite seguir la evolución temporal,
+  \item el estado estacionario \(\Vs\) resume el comportamiento de largo plazo.
+\end{itemize}
+
+\vspace{0.45em}
+\keybox{En esta clase damos un paso más: queremos medir cuánto tarda la fuente en \warm{llegar}, \warm{volver} y \warm{acoplarse}.}
+
+\column{0.36\textwidth}
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=1.2cm]
+  \node[draw=CatNavy,rounded corners=3pt,fill=CatLight,minimum width=2.7cm,minimum height=0.72cm] (m) {Matriz \(\M\)};
+  \node[draw=CatBlue,rounded corners=3pt,fill=white,minimum width=2.7cm,minimum height=0.72cm,below=of m] (v) {Vectores \(\Vt\)};
+  \node[draw=CatNavy,rounded corners=3pt,fill=CatLight,minimum width=2.7cm,minimum height=0.72cm,below=of v] (s) {Estado \(\Vs\)};
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick] (m.south) -- (v.north);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick] (v.south) -- (s.north);
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Probabilidad de transición en \(n\) pasos}
+\begin{itemize}
+  \item Si en \(t\) la fuente emitió \(s_i\), queremos saber la probabilidad de emitir \(s_j\) en \(t+n\).
+  \item Esa cantidad se denota \(p_{j/i}(n)\).
+\end{itemize}
+
+\vspace{0.6em}
+\[
+p_{j/i}(n)=P(S_{t+n}=s_j \mid S_t=s_i)
+\]
+
+\vspace{0.35em}
+\[
+p_{j/i}(n)=[\M^n]_{j,i}
+\]
+
+\vspace{0.45em}
+\keybox{\warm{Lectura directa:} \(\M^n\) resume qué puede pasar después de \(n\) transiciones.}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}[t,shrink=3]{Ejemplo: llegar a \(2\) desde \(0\) en \(2\) pasos}
+\begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
+\column{0.55\textwidth}
+\[
+p_{2/0}(2)=p_{0/0}\,p_{2/0}+p_{1/0}\,p_{2/1}+p_{2/0}\,p_{2/2}
+\]
+
+\vspace{0.35em}
+\[
+p_{2/0}(2)=0\cdot\frac12+\frac12\cdot0+\frac12\cdot\frac12=\frac14
+\]
+
+\vspace{0.38em}
+\keybox{En 2 pasos, la probabilidad de pasar de \(0\) a \(2\) es \warm{\(\frac14\)}.}
+
+\column{0.42\textwidth}
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=0.74,transform shape]
+  % Leyenda corrida a la izquierda (sobre el sector del estado 0) para no cubrir el lazo de 1.
+  \node[anchor=south west,font=\scriptsize,align=left,text width=3.95cm,inner sep=2pt]
+    (leg) at (-0.55,2.52) {\textcolor{CatBlue}{\rule{0.85em}{0.85ex}}~arcos de \(\M\) (un paso).\\
+    \textcolor{CatWarmDark}{\rule{0.85em}{0.85ex}}~trayectoria \(0\to 2\to 2\) (término \(p_{2/0}p_{2/2}\)).};
+
+  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s0) at (0,1.05) {$0$};
+  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s1) at (3.05,1.05) {$1$};
+  \node[draw=CatNavy,circle,minimum size=9.5mm,fill=CatLight,thick] (s2) at (1.525,-1.42) {$2$};
+
+  \begin{scope}[on background layer]
+    \draw[-{Latex[length=2.5mm]},CatWarmDark,line width=1.35pt,dash pattern=on 2.4pt off 2pt,shorten >=2.8pt,shorten <=2.8pt,bend left=22]
+      (s0) to (s2);
+    \draw[-{Latex[length=2.5mm]},CatWarmDark,line width=1.35pt,dash pattern=on 2.4pt off 2pt,shorten >=2.5pt,shorten <=2.5pt,
+      loop below,min distance=15mm] (s2) to (s2);
+  \end{scope}
+
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=15]
+    (s0) to node[pos=0.5,above,sloped,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/2\)} (s1);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=15]
+    (s1) to node[pos=0.5,below,sloped,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(2/3\)} (s0);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=24]
+    (s0) to node[pos=0.42,left,xshift=-1.5pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/2\)} (s2);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=24]
+    (s2) to node[pos=0.42,right,xshift=1.5pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/4\)} (s0);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=16]
+    (s2) to node[pos=0.62,below,sloped,fill=white,inner sep=1.6pt,text=CatWarmDark,yshift=-1pt] {\scriptsize \(1/4\)} (s1);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,loop above,min distance=14mm]
+    (s1) to node[pos=0.5,above,yshift=1pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/3\)} (s1);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,loop below,min distance=14mm]
+    (s2) to node[pos=0.5,below,yshift=-2.5pt,fill=white,inner sep=1.6pt,text=CatWarmDark] {\scriptsize \(1/2\)} (s2);
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}[t]{Ejemplo: llegar a \(2\) desde \(0\) en \(3\) pasos}
+\vspace{-0.55em}
+\begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
+\column{0.55\textwidth}
+\vspace{-0.15em}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.94\linewidth,
+  height=2.95cm,
+  ymin=0,ymax=0.45,
+  xmin=1.5,xmax=3.5,
+  xtick={2,3},
+  xticklabels={2 pasos,3 pasos},
+  ylabel={Probabilidad},
+  axis line style={CatNavy},
+  tick style={CatNavy},
+  ymajorgrids,
+  grid style={draw=gray!25},
+  bar width=20pt,
+  nodes near coords,
+  every node near coord/.append style={font=\scriptsize,text=CatText},
+  enlarge x limits=0.22
+]
+\addplot[ybar,fill=CatLight,draw=CatNavy] coordinates {(2,0.25) (3,0.354)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-0.12em}
+\begingroup
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\small
+\[
+p_{2/0}(3)=p_{0/0}\,p_{2/0}(2)+p_{1/0}\,p_{2/1}(2)+p_{2/0}\,p_{2/2}(2)
+\]
+\[
+p_{2/0}(3)=0\cdot\frac14+\frac12\cdot\frac13+\frac12\cdot\frac38=\frac{17}{48}\approx 0.354
+\]
+\endgroup
+\vspace{-0.2em}
+
+\column{0.42\textwidth}
+\vspace{-0.12em}
+\begin{center}
+\FuentesIIGrafoTresEstadosPlano
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}[t]{Ejemplo: llegar a \(2\) desde \(0\) en \(3\) pasos \textemdash{} continuación}
+\begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
+\column{0.55\textwidth}
+\vspace{0.15em}
+{\small
+\(\frac{3}{8}=p_{2/2}(2)=[\M^2]_{2,2}\) es la probabilidad de ir de \(2\) a \(2\) en \emph{dos} pasos: entran varias trayectorias (por ejemplo \(2\!\to\!0\!\to\!2\) y \(2\!\to\!2\!\to\!2\)), y no debe confundirse con el lazo de un solo paso \(p_{2/2}=\frac12\) en el grafo.}
+
+\vspace{0.45em}
+\keybox{Aumentar el número de pasos puede habilitar \warm{más trayectorias} y modificar la probabilidad total.}
+
+\column{0.42\textwidth}
+\begin{center}
+\FuentesIIGrafoTresEstadosPlano
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Chapman--Kolmogorov}
+\begin{itemize}
+  \item La transición en \(n\) pasos puede descomponerse en caminos intermedios.
+  \item Si tomamos un instante intermedio \(m<n\), sumamos todas las trayectorias posibles.
+\end{itemize}
+
+\vspace{0.5em}
+\[
+p_{j/i}(n)=\sum_k p_{k/i}(m)\,p_{j/k}(n-m)
+\]
+
+\vspace{0.45em}
+\keybox{\warm{Interpretación:} para llegar de \(i\) a \(j\) en \(n\) pasos, la fuente puede pasar por distintos estados intermedios \(k\).}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Accesibilidad}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.56\textwidth}
+\begin{itemize}
+  \item Si \(p_{j/i}(n)>0\) para algún \(n>0\), decimos que \(s_j\) es \warm{accesible} desde \(s_i\).
+  \item Esta idea es central para entender qué trayectorias son posibles.
+\end{itemize}
+
+\vspace{0.45em}
+\keybox{La accesibilidad no dice \emph{cuán probable} es llegar, sino simplemente si \warm{se puede llegar}.}
+
+\column{0.38\textwidth}
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=0.95,transform shape]
+  \node[draw=CatNavy,circle,minimum size=10mm,fill=CatLight,thick] (s0) at (0,0.9) {$i$};
+  \node[draw=CatNavy,circle,minimum size=10mm,fill=CatLight,thick] (s1) at (2.5,0.9) {$k$};
+  \node[draw=CatNavy,circle,minimum size=10mm,fill=CatLight,thick] (s2) at (1.25,-1.0) {$j$};
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick] (s0) -- (s1);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick] (s1) -- (s2);
+  \draw[-{Latex[length=2.5mm]},CatWarmDark,very thick,dashed] (s0) -- (s2);
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Primera transición en \(n\) pasos}
+\begin{itemize}
+  \item Ahora cambiamos la pregunta.
+  \item No queremos sólo saber si la fuente está en \(s_j\) después de \(n\) pasos.
+  \item Queremos saber si llega a \(s_j\) \warm{por primera vez} en \(n\) pasos.
+\end{itemize}
+
+\vspace{0.55em}
+\[
+f_{j/i}(n)=P(\text{primera llegada a } s_j \text{ en } n \text{ pasos}\mid S_t=s_i)
+\]
+
+\vspace{0.45em}
+\keybox{\warm{Diferencia importante:} transición total y primera transición no son lo mismo.}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Relación entre \(p\) y \(f\)}
+\small
+\[
+p_{j/i}(1)=f_{j/i}(1)
+\]
+
+\vspace{0.25em}
+\[
+f_{j/i}(2)=p_{j/i}(2)-f_{j/i}(1)\,p_{j/j}(1)
+\]
+
+\vspace{0.25em}
+\[
+f_{j/i}(3)=p_{j/i}(3)-f_{j/i}(1)\,p_{j/j}(2)-f_{j/i}(2)\,p_{j/j}(1)
+\]
+
+\vspace{0.45em}
+\keybox{La idea es restar los casos en los que la fuente \warm{ya había llegado antes}.}
+
+\vspace{0.35em}
+\[
+f_{j/i}(n)=p_{j/i}(n)-\sum_{k=1}^{n-1} f_{j/i}(k)\,p_{j/j}(n-k)
+\]
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Media de primera transición}
+\begin{itemize}
+  \item Si \(\sum_{n\ge 1} f_{j/i}(n)=1\), las cantidades \(f_{j/i}(n)\) definen una distribución.
+  \item Entonces podemos calcular el tiempo medio de espera para pasar de \(s_i\) a \(s_j\).
+\end{itemize}
+
+\vspace{0.55em}
+\[
+\mu_{j/i}=\sum_{n=1}^{\infty} n\,f_{j/i}(n)
+\]
+
+\vspace{0.45em}
+\keybox{\warm{Lectura operativa:} \(\mu_{j/i}\) es el número promedio de pasos necesarios para llegar por primera vez desde \(i\) hasta \(j\).}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Primera recurrencia}
+\begin{itemize}
+  \item La \warm{primera recurrencia} es un caso particular de primera transición.
+  \item Corresponde a volver por primera vez al mismo símbolo.
+\end{itemize}
+
+\vspace{0.55em}
+\[
+f_{i/i}(n)=P(\text{primer retorno a } s_i \text{ en } n \text{ pasos}\mid S_t=s_i)
+\]
+
+\vspace{0.55em}
+\keybox{No es lo mismo \emph{estar otra vez en \(i\)} que \warm{volver por primera vez} a \(i\).}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}[t,shrink=3]{Ejemplo: recurrencia del símbolo \(0\)}
+\vspace{-0.35em}
+\begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
+\column{0.48\textwidth}
+{\scriptsize Cadena de \textbf{dos estados} \(\{0,1\}\) (columna \(i\): actual; fila \(j\): siguiente).}
+\vspace{0.12em}
+{\small
+\[
+\M=
+\begin{bmatrix}
+\tfrac14 & 1 \\[0.25em]
+\tfrac34 & 0
+\end{bmatrix}
+\]
+}
+\vspace{-0.15em}
+\begingroup
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\small
+\[
+\begin{aligned}
+f_{0/0}(1)&=\tfrac14\\
+f_{0/0}(2)&=\tfrac34\\
+f_{0/0}(3)&=0
+\end{aligned}
+\]
+\[
+\begin{aligned}
+F_{0/0}&=\tfrac14+\tfrac34=1\\[0.2em]
+\mu_{0/0}&=1\cdot\tfrac14+2\cdot\tfrac34=\tfrac74
+\end{aligned}
+\]
+\endgroup
+
+\column{0.46\textwidth}
+\vspace{-0.05em}
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=0.88,transform shape]
+  \node[draw=CatNavy,circle,minimum size=8.5mm,fill=CatLight,thick] (s0) at (0,0) {$0$};
+  \node[draw=CatNavy,circle,minimum size=8.5mm,fill=CatLight,thick] (s1) at (2.35,0) {$1$};
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick,loop above,min distance=10mm]
+    (s0) to node[pos=0.5,above,yshift=1pt,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(\frac14\)} (s0);
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick] (s0) -- node[above,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(\frac34\)} (s1);
+  \draw[-{Latex[length=2.2mm]},CatBlue,thick,bend left=18]
+    (s1) to node[below,fill=white,inner sep=1pt,text=CatWarmDark] {\tiny \(1\)} (s0);
+\end{tikzpicture}
+
+\vspace{0.18em}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\linewidth,
+  height=4.5cm,
+  ymin=0,ymax=0.9,
+  xmin=0.5,xmax=3.5,
+  xtick={1,2,3},
+  xlabel={\(n\)},
+  ylabel={\(f_{0/0}(n)\)},
+  ytick={0,0.25,0.5,0.75},
+  yticklabels={0,0.25,0.5,0.75},
+  minor y tick num=0,
+  axis line style={CatNavy},
+  tick style={CatNavy},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  ylabel style={yshift=-0.12cm},
+  ymajorgrids,
+  grid style={draw=gray!25},
+  bar width=14pt,
+  enlarge y limits={upper,value=0.12},
+  nodes near coords,
+  every node near coord/.append style={font=\footnotesize,text=CatText,yshift=0.06cm}
+]
+\addplot[ybar,fill=CatLight,draw=CatNavy] coordinates {(1,0.25) (2,0.75) (3,0.0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Mapa conceptual de esta parte}
+\small
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=0.55cm]
+  \tikzset{
+    box/.style={draw=CatNavy,rounded corners=4pt,minimum width=4.1cm,minimum height=0.8cm,fill=CatLight,align=center},
+    box2/.style={draw=CatBlue,rounded corners=4pt,minimum width=4.1cm,minimum height=0.8cm,fill=white,align=center}
+  }
+  \node[box] (a) {Transición en \(n\) pasos \\ \scriptsize \(\;p_{j/i}(n)\)};
+  \node[box2,below=of a] (b) {Primera transición \\ \scriptsize \(\;f_{j/i}(n)\)};
+  \node[box,below=of b] (c) {Primera recurrencia \\ \scriptsize \(\;f_{i/i}(n)\)};
+  \node[box2,below=of c] (d) {Tiempo medio \\ \scriptsize \(\;\mu_{j/i},\ \mu_{i/i}\)};
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick] (a) -- (b);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick] (b) -- (c);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick] (c) -- (d);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.2em}
+\keybox{Hasta acá medimos \warm{llegadas y retornos}. Ahora queremos estimarlos con simulación y luego pasar a \warm{indicadores de acople}.}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Primera recurrencia por muestreo computacional}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.56\textwidth}
+\begin{itemize}
+  \item Generar una secuencia larga de símbolos.
+  \item Elegir un símbolo objetivo, por ejemplo \(0\).
+  \item Detectar cuántos pasos pasan entre retornos sucesivos.
+  \item Acumular frecuencias para estimar \(f_{0/0}(n)\).
+\end{itemize}
+
+\vspace{0.45em}
+\keybox{La simulación reemplaza una cuenta larga por una idea concreta: \warm{contar retornos} y observar convergencia.}
+
+\column{0.38\textwidth}
+\begin{center}
+\begin{tikzpicture}[>=Latex]
+  \draw[CatNavy,thick] (0,0) -- (4.1,0);
+  \foreach \x/\txt in {0.2/0,0.9/1,1.6/2,2.3/0,3.0/1,3.7/0} {
+    \node[draw=CatBlue,fill=CatLight,circle,minimum size=6.5mm] at (\x,0.8) {\scriptsize \txt};
+    \draw[-{Latex[length=1.7mm]},CatBlue,thick] (\x,0.45) -- (\x,0.12);
+  }
+  \draw[CatWarmDark,very thick,<->] (0.2,1.35) -- (2.3,1.35);
+  \draw[CatWarmDark,very thick,<->] (2.3,1.35) -- (3.7,1.35);
+  \node[text=CatWarmDark] at (1.25,1.62) {\scriptsize \(n=3\)};
+  \node[text=CatWarmDark] at (3.0,1.62) {\scriptsize \(n=2\)};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Notebook / Colab: recurrencia}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.56\textwidth}
+\begin{block}{Demo sugerida en vivo}
+\scriptsize
+\begin{enumerate}
+  \item generar una cadena markoviana larga,
+  \item registrar los retornos al símbolo elegido,
+  \item estimar \(f_{i/i}(n)\),
+  \item calcular la media de recurrencia,
+  \item comparar con el valor teórico cuando sea posible.
+\end{enumerate}
+\end{block}
+
+\vspace{0.2em}
+\keybox{Ideal para mostrar cómo una definición teórica se vuelve una rutina simple en Python.}
+
+\column{0.38\textwidth}
+\begin{center}
+\IfFileExists{assets/fuentes_I_II_colab.png}{%
+  \href{\ColabFuentesNotebookUrl}{%
+    \includegraphics[width=0.74\linewidth]{assets/fuentes_I_II_colab.png}%
+  }%
+}{%
+  \href{\ColabFuentesNotebookUrl}{%
+    \scalebox{0.88}{\qrplaceholder{QR Colab\\Fuentes II}}%
+  }%
+}
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}[t]{Indicadores: media y desvío}
+\vspace{-0.2em}
+\begin{columns}[T,totalwidth=\textwidth,onlytextwidth]
+\column{0.50\textwidth}
+\small
+\begin{itemize}
+  \item Si tratamos los símbolos como valores numéricos, podemos calcular:
+  \begin{itemize}
+    \item la \warm{media},
+    \item el \warm{desvío estándar}.
+  \end{itemize}
+  \item Se pueden obtener en distintos instantes o en estado estacionario.
+\end{itemize}
+
+\vspace{0.35em}
+\keybox{\small En procesamiento de imágenes, por ejemplo, la media representa el brillo promedio y el desvío mide la dispersión de intensidades.}
+
+\column{0.48\textwidth}
+\vspace{-0.08em}
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=\linewidth,
+    height=5.35cm,
+    xmin=-0.5,xmax=2.5,
+    ymin=0,ymax=0.52,
+    xtick={0,1,2},
+    xticklabels={0,1,2},
+    xlabel={símbolo},
+    ylabel={probabilidad},
+    ytick={0,0.1,0.2,0.3,0.4},
+    minor y tick num=0,
+    axis line style={CatNavy},
+    tick style={CatNavy},
+    tick label style={font=\footnotesize},
+    label style={font=\small},
+    ylabel style={yshift=-0.08cm},
+    ymajorgrids,
+    grid style={draw=gray!25},
+    bar width=18pt,
+    enlarge y limits={upper,value=0.08},
+    nodes near coords,
+    every node near coord/.append style={font=\footnotesize,text=CatText,yshift=0.04cm}
+  ]
+    \addplot[ybar,fill=CatLight,draw=CatNavy] coordinates {(0,0.33) (1,0.34) (2,0.33)};
+  \end{axis}
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Indicadores de acople}
+\begin{itemize}
+  \item La emisión en cada instante puede verse como una variable aleatoria.
+  \item Entonces podemos medir la relación entre emisiones separadas en el tiempo.
+  \item En particular:
+  \begin{itemize}
+    \item autocorrelación,
+    \item autocovarianza,
+    \item coeficiente de autocorrelación.
+  \end{itemize}
+\end{itemize}
+
+\vspace{0.55em}
+\keybox{Si la fuente está en estado estacionario, estos indicadores dependen del retardo \(\tau\) y no del instante absoluto.}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Autocorrelación: idea visual}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.56\textwidth}
+\[
+R_X(\tau)=E[X_t\,X_{t+\tau}]
+\]
+
+\vspace{0.35em}
+\[
+C_X(\tau)=E[(X_t-\mu)(X_{t+\tau}-\mu)]
+\]
+
+\vspace{0.35em}
+\[
+\rho_X(\tau)=\frac{C_X(\tau)}{\sigma^2}
+\]
+
+\vspace{0.45em}
+\keybox{\warm{Interpretación:} mide cuánto se parece la fuente a sí misma cuando la observamos con un corrimiento temporal \(\tau\).}
+
+\column{0.38\textwidth}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\linewidth,
+  height=0.5\linewidth,
+  xmin=-0.5,xmax=6.5,
+  ymin=-0.1,ymax=1.05,
+  xtick={0,1,2,3,4,5,6},
+  xlabel={\(\tau\)},
+  ylabel={\(\rho(\tau)\)},
+  axis line style={CatNavy},
+  tick style={CatNavy},
+  ymajorgrids,
+  grid style={draw=gray!25}
+]
+\addplot+[ycomb,CatBlue,thick,mark=*] coordinates {(0,1.0) (1,0.62) (2,0.38) (3,0.22) (4,0.12) (5,0.07) (6,0.04)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Indicadores cruzados}
+\begin{itemize}
+  \item También podemos medir el grado de relación entre dos fuentes \(X\) e \(Y\).
+  \item Para eso usamos:
+  \begin{itemize}
+    \item correlación cruzada,
+    \item covarianza cruzada,
+    \item coeficiente de correlación cruzada.
+  \end{itemize}
+\end{itemize}
+
+\vspace{0.55em}
+\keybox{Valores altos de correlación indican mayor \warm{acople} entre dos fuentes.}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Aplicaciones}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.58\textwidth}
+\begin{itemize}
+  \item reconocimiento de patrones,
+  \item registración y fusión de imágenes,
+  \item identificación biométrica,
+  \item análisis de señales,
+  \item procesos económicos, sociales y ambientales.
+\end{itemize}
+
+\vspace{0.45em}
+\keybox{El lenguaje de transición, recurrencia y correlación no es sólo teórico: aparece en muchos problemas reales de ingeniería.}
+
+\column{0.34\textwidth}
+\begin{center}
+\begin{tikzpicture}[node distance=0.6cm]
+  \node[draw=CatNavy,rounded corners=3pt,fill=CatLight,minimum width=2.5cm,minimum height=0.68cm] (a) {imágenes};
+  \node[draw=CatBlue,rounded corners=3pt,fill=white,minimum width=2.5cm,minimum height=0.68cm,below=of a] (b) {biometría};
+  \node[draw=CatNavy,rounded corners=3pt,fill=CatLight,minimum width=2.5cm,minimum height=0.68cm,below=of b] (c) {señales};
+  \node[draw=CatBlue,rounded corners=3pt,fill=white,minimum width=2.5cm,minimum height=0.68cm,below=of c] (d) {series temporales};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Cierre}
+\small
+\begin{block}{Qué nos llevamos de esta clase}
+\scriptsize
+\begin{itemize}
+  \item la transición en \(n\) pasos describe qué puede pasar después de \(n\) emisiones;
+  \item la primera transición y la primera recurrencia refinan esa idea;
+  \item las medias de espera resumen tiempos típicos de llegada y retorno;
+  \item la simulación permite estimar estas cantidades en forma directa;
+  \item media, desvío y correlación ayudan a describir el comportamiento global y el acople.
+\end{itemize}
+\end{block}
+
+\vspace{0.35em}
+{\small\keybox{\warm{Mensaje final:} ahora ya no sólo podemos describir una fuente markoviana,\\
+también podemos analizar \warm{sus tiempos característicos} y \warm{sus dependencias temporales}.}}
+\end{frame}
+
+\end{document}

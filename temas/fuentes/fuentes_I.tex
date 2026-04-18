@@ -1,0 +1,589 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% -------------------------------------------------
+% Idioma y tipografía
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{multicol}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usefonttheme{professionalfonts}
+
+% Menos cortes con guión en líneas cortas (columnas Beamer): preferir espacio entre palabras.
+\hyphenpenalty=8000
+\exhyphenpenalty=8000
+\emergencystretch=3em
+
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.misc,shapes.geometric}
+
+% -------------------------------------------------
+% Paleta inspirada en la cátedra
+% -------------------------------------------------
+\definecolor{CatNavy}{RGB}{18,63,128}
+\definecolor{CatBlue}{RGB}{48,100,176}
+\definecolor{CatSky}{RGB}{88,150,220}
+\definecolor{CatLight}{RGB}{235,242,251}
+\definecolor{CatPanel}{RGB}{241,243,247}
+\definecolor{CatWarm}{RGB}{191,132,59}
+\definecolor{CatWarmDark}{RGB}{145,98,37}
+\definecolor{CatText}{RGB}{58,62,70}
+\definecolor{CatMuted}{RGB}{110,120,135}
+
+% -------------------------------------------------
+% Estilo general
+% -------------------------------------------------
+\setbeamercolor{normal text}{fg=CatText,bg=white}
+\setbeamercolor{structure}{fg=CatNavy}
+\setbeamercolor{frametitle}{fg=white,bg=CatNavy}
+\setbeamercolor{title}{fg=white,bg=CatNavy}
+\setbeamercolor{block title}{fg=white,bg=CatNavy}
+\setbeamercolor{block body}{fg=CatText,bg=CatPanel}
+\setbeamercolor{alerted text}{fg=CatWarmDark}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{CatNavy}\large$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{CatBlue}\small$\blacktriangleright$}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamerfont{block body}{size=\small}
+
+\setbeamercolor{headline info}{fg=white,bg=CatNavy}
+
+\setbeamertemplate{headline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[CatNavy] (current page.north west) rectangle ([yshift=-0.48cm]current page.north east);
+    \fill[CatBlue] ([yshift=-0.48cm]current page.north west) rectangle ([yshift=-0.87cm]current page.north east);
+  \end{tikzpicture}%
+  \vspace{0.87cm}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.1ex,sep=0pt,leftskip=0.8em,rightskip=0.8em]{headline info}
+    \scriptsize Teoría de la Información
+    \hfill \scriptsize Ingeniería de Sistemas \hspace{0.8em} \scriptsize \insertframenumber
+  \end{beamercolorbox}
+  \vspace{0.2cm}
+}
+
+\setbeamertemplate{footline}{%
+  % (intencionalmente vacío) — la info va arriba en el headline
+}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{-0.18cm}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.15ex,dp=1.2ex,leftskip=0.8em]{frametitle}
+    \large\bfseries \insertframetitle
+  \end{beamercolorbox}
+  \vspace{0.28cm}
+}
+
+% Avoid noisy overfull warnings for tiny deviations in Beamer boxes.
+\hfuzz=6pt
+\vfuzz=2pt
+
+% -------------------------------------------------
+% Macros
+% -------------------------------------------------
+\newcommand{\Vt}{\bm{V}_t}
+\newcommand{\Vs}{\bm{V}^{\ast}}
+\newcommand{\M}{\bm{M}}
+\newcommand{\keybox}[1]{%
+  \begin{tikzpicture}
+    \node[fill=CatLight,rounded corners=4pt,inner sep=8pt,text width=\dimexpr\linewidth-16pt\relax,align=left] {#1};
+  \end{tikzpicture}}
+\newcommand{\warm}[1]{\textcolor{CatWarmDark}{\textbf{#1}}}
+
+\newcommand{\qrplaceholder}[1]{%
+\begin{tikzpicture}
+  \node[draw=CatWarm,rounded corners=4pt,dashed,very thick,minimum width=2.4cm,minimum height=2.4cm,fill=white] (q) {};
+  \draw[CatWarm,thick] ($(q.north west)+(0.2,-0.2)$) rectangle ($(q.south east)+(-0.2,0.2)$);
+  \draw[CatWarm,thick] ($(q.north west)+(0.38,-0.38)$) -- ($(q.south east)+(-0.38,0.38)$);
+  \draw[CatWarm,thick] ($(q.south west)+(0.38,0.38)$) -- ($(q.north east)+(-0.38,-0.38)$);
+  \node[below=0.18cm of q,text=CatWarmDark,align=center,font=\scriptsize\bfseries] {#1};
+\end{tikzpicture}}
+
+% Notebook compartido (Fuentes I/II); enlace clickeable en el QR del slide Colab.
+\newcommand{\ColabFuentesNotebookUrl}{https://colab.research.google.com/drive/1vSmRT_vKDVkcq3xZvi_AFXNv5v_O2nPl\#scrollTo=WQ8sf4frpnuX}
+
+\title{Fuentes de Información I}
+\subtitle{Modelado probabilístico y fuentes con memoria}
+\author{}
+\date{}
+
+\begin{document}
+
+% -------------------------------------------------
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[CatNavy] (current page.south west) rectangle (current page.north east);
+  \fill[CatBlue] ([yshift=-0.62cm]current page.north west) rectangle ([yshift=-1.02cm]current page.north east);
+\end{tikzpicture}
+
+\vspace{1.6cm}
+{\color{white}\Huge\bfseries Fuentes de Información I}
+
+\vspace{0.35cm}
+{\color{white}\Large Modelado probabilístico y fuentes con memoria}
+
+\vspace{0.85cm}
+{\color{white}\large Ingeniería de Sistemas}
+
+\vfill
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=2.1cm]
+  \node[draw=white,rounded corners=3pt,minimum width=2.8cm,minimum height=0.85cm,text=white] (f) {Fuente};
+  \node[draw=white,rounded corners=3pt,minimum width=2.8cm,minimum height=0.85cm,text=white,right=2.0cm of f] (s) {Símbolos};
+  \draw[-{Latex[length=3mm]},white,very thick,shorten >=1pt,shorten <=1pt] (f.east) -- (s.west);
+  \node[text=white,below=0.55cm of $(f)!0.5!(s)$] {\small tiempo, probabilidad, memoria};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{\textquestiondown Qué puede modelarse como fuente de información?}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.56\textwidth}
+\begin{itemize}
+  \item texto
+  \item audio
+  \item imágenes
+  \item video
+  \item señales biomédicas, meteorológicas o satelitales
+\end{itemize}
+
+\vspace{0.35em}
+{\small\keybox{\warm{Idea clave:} en Teoría de la Información no nos interesa la semántica del mensaje, sino la \warm{estructura probabilística} de sus emisiones.}}
+
+\column{0.40\textwidth}
+\begin{center}
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[>=Latex,scale=0.82,transform shape,node distance=6mm]
+  \tikzset{
+    src/.style={draw=CatNavy,fill=white,rounded corners=4pt,minimum width=2.05cm,minimum height=0.75cm,thick,font=\bfseries},
+    leaf/.style={draw=CatBlue,fill=CatLight,rounded corners=3pt,minimum width=1.50cm,minimum height=0.65cm},
+    link/.style={-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt}
+  }
+
+  \node[src] (src) {Fuente};
+
+  \node[leaf,below left=7mm and 10mm of src] (t) {Texto};
+  \node[leaf,below right=7mm and 10mm of src] (a) {Audio};
+  \node[leaf,below=8mm of t] (i) {Imagen};
+  \node[leaf,below=8mm of a] (v) {Video};
+  \node[leaf,below=10mm of $(i)!0.5!(v)$] (s) {Señales};
+
+  \draw[link] (src.south) to[out=240,in=90] (t.north);
+  \draw[link] (src.south) to[out=300,in=90] (a.north);
+  \draw[link] (src.south) to[out=210,in=90] (i.north);
+  \draw[link] (src.south) to[out=330,in=90] (v.north);
+  \draw[link] (src.south) -- (s.north);
+\end{tikzpicture}
+}%
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Una fuente como proceso estocástico}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.58\textwidth}
+\begin{itemize}
+  \item En cada instante \(t\), la fuente emite un símbolo \(s_i(t)\).
+  \item Los símbolos pertenecen a un conjunto \(S=\{s_i\}\).
+  \item La emisión evoluciona en el tiempo según probabilidades.
+\end{itemize}
+
+\vspace{0.55em}
+\keybox{Si conocemos esas probabilidades, podemos \warm{modelar} la fuente y también \warm{simularla} en Python.}
+
+\column{0.38\textwidth}
+\begin{center}
+\begin{tikzpicture}[>=Latex]
+  \draw[CatNavy,thick] (0,0) -- (4.4,0);
+  \foreach \x/\lab/\sym in {0.55/{t_0}/{s_0},1.75/{t_1}/{s_2},2.95/{t_2}/{s_1},4.1/{t_3}/{s_2}} {
+    \draw[CatNavy,thick] (\x,0.13) -- (\x,-0.13);
+    \node[below] at (\x,-0.12) {\small $\lab$};
+    \node[draw=CatBlue,fill=CatLight,circle,minimum size=7mm] at (\x,0.85) {\small $\sym$};
+    \draw[-{Latex[length=2mm]},CatBlue,thick,shorten >=1pt] (\x,0.5) -- (\x,0.15);
+  }
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Ejemplos cercanos a la práctica}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.32\textwidth}
+\begin{block}{Texto predictivo}
+\small La próxima letra o palabra depende de las anteriores.
+\end{block}
+
+\column{0.32\textwidth}
+\begin{block}{Monitoreo biomédico}
+\small Un ECG o una señal respiratoria tiene regularidades temporales.
+\end{block}
+
+\column{0.32\textwidth}
+\begin{block}{Imágenes y video}
+\small Los píxeles vecinos y los cuadros consecutivos no son independientes.
+\end{block}
+\end{columns}
+
+\vspace{0.6em}
+\keybox{Estos ejemplos son consistentes con el enfoque original de la materia, que ya trabaja con \warm{lenguaje, imágenes y señales}.}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Dos tipos de fuentes discretas}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.48\textwidth}
+\begin{block}{Sin memoria}
+\begin{itemize}
+  \item símbolos independientes
+  \item alcanza con \(S\) y \(p(s_i)\)
+\end{itemize}
+\end{block}
+
+\column{0.48\textwidth}
+\begin{block}{Con memoria}
+\begin{itemize}
+  \item el pasado influye
+  \item importa el orden temporal
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.8em}
+\keybox{Nos vamos a concentrar en \warm{fuentes con memoria de orden 1}, porque son un primer modelo simple pero muy útil.}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Fuentes con memoria de orden 1}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.60\textwidth}
+\begin{itemize}
+  \item La probabilidad de emitir en \(t+1\) depende sólo del símbolo en \(t\).
+  \item Esto define una \warm{cadena de Markov}.
+  \item Se modela con probabilidades condicionales de transición.
+\end{itemize}
+
+\vspace{0.45em}
+\[
+\resizebox{0.98\linewidth}{!}{$
+\begin{aligned}
+P\!\left(S_{t+1}=s_j \,\middle|\, \substack{S_t=s_i,\\ S_{t-1},\dots}\right)
+&=P(S_{t+1}=s_j\mid S_t=s_i)
+\end{aligned}
+$}
+\]
+
+\column{0.34\textwidth}
+\keybox{\centering
+\warm{Mensaje clave}\\[0.3em]
+el pasado importa,\\
+pero sólo a través\\
+del estado actual.}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Memoria y estructura en lenguaje}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.49\textwidth}
+\begin{block}{Orden 0}
+\ttfamily\small XFOML RXKHRJFFJUJ ZLPWCFWKCYJ\ldots
+\end{block}
+
+\begin{block}{Orden 1}
+\ttfamily\small OCRO HLI RGWR NMIELWIS EU LL\ldots
+\end{block}
+
+\column{0.49\textwidth}
+\begin{block}{Orden 2}
+\ttfamily\small ON IE ANTSOUTINYS ARE T INCTORE\ldots
+\end{block}
+
+\begin{block}{Orden 2 por palabras}
+\ttfamily\small THE HEAD AND IN FRONTAL ATTACK\ldots
+\end{block}
+\end{columns}
+
+\vspace{0.35em}
+\keybox{A mayor memoria, aparece más \warm{estructura} en la secuencia generada.}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Representación de una fuente markoviana}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.50\textwidth}
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=2.05cm,scale=0.92,transform shape]
+  \node[draw=CatNavy,circle,minimum size=10mm,fill=CatLight,thick] (s0) at (0,0.95) {$0$};
+  \node[draw=CatNavy,circle,minimum size=10mm,fill=CatLight,thick] (s1) at (2.8,0.95) {$1$};
+  \node[draw=CatNavy,circle,minimum size=10mm,fill=CatLight,thick] (s2) at (1.4,-1.1) {$2$};
+
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=14]
+    (s0) to node[pos=0.55,above,sloped,fill=white,inner sep=1.2pt,text=CatWarmDark] {\scriptsize $1/2$} (s1);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=14]
+    (s1) to node[pos=0.45,below,sloped,fill=white,inner sep=1.2pt,text=CatWarmDark] {\scriptsize $2/3$} (s0);
+
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=24]
+    (s0) to node[pos=0.40,left,xshift=-1.8pt,fill=white,inner sep=1.2pt,text=CatWarmDark] {\scriptsize $1/2$} (s2);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=24]
+    (s2) to node[pos=0.40,right,xshift=1.8pt,fill=white,inner sep=1.2pt,text=CatWarmDark] {\scriptsize $1/4$} (s0);
+
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt,bend left=18]
+    (s2) to node[pos=0.55,right,sloped,fill=white,inner sep=1.2pt,text=CatWarmDark] {\scriptsize $1/4$} (s1);
+
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,loop above,min distance=13mm]
+    (s1) to node[pos=0.55,above,fill=white,inner sep=1.2pt,text=CatWarmDark] {\scriptsize $1/3$} (s1);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,loop below,min distance=13mm]
+    (s2) to node[pos=0.55,below,fill=white,inner sep=1.2pt,text=CatWarmDark] {\scriptsize $1/2$} (s2);
+\end{tikzpicture}
+\end{center}
+
+\column{0.46\textwidth}
+\scriptsize
+\[
+\M=
+\begin{bmatrix}
+0 & 2/3 & 1/4\\[0.15em]
+1/2 & 1/3 & 1/4\\[0.15em]
+1/2 & 0   & 1/2
+\end{bmatrix}
+\]
+
+\vspace{0.25em}
+{\scriptsize\keybox{\warm{Convención:} la columna \(i\) representa el estado actual.\\
+La fila indica el siguiente símbolo.}}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{\textquestiondown Cómo evoluciona la fuente en el tiempo?}
+\begin{itemize}
+  \item Si conocemos la condición inicial, podemos seguir la evolución de la fuente.
+  \item Para eso usamos el \warm{vector de estado}.
+\end{itemize}
+
+\vspace{0.6em}
+\[
+\Vt=
+\begin{bmatrix}
+p_t(s_0)\\ p_t(s_1)\\ p_t(s_2)
+\end{bmatrix},
+\qquad
+\bm{V}_{t+1}=\M\bm{V}_{t}
+\]
+
+\vspace{0.35em}
+\[
+\bm{V}_1=\M\bm{V}_0,
+\qquad
+\bm{V}_2=\M^2\bm{V}_0,
+\qquad
+\bm{V}_{t}=\M^{t}\bm{V}_0
+\]
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Ejemplo de evolución desde \(\bm{V}_0\)}
+\scriptsize
+\[
+\bm{V}_0=
+\begin{bmatrix}
+1\\0\\0
+\end{bmatrix}
+\]
+
+\vspace{0.45em}
+\setlength{\columnsep}{2.0em}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.29\textwidth}
+\begin{block}{\(t=1\)}
+\[
+\bm{V}_1=
+\begin{bmatrix}
+0\\[0.2em] 1/2\\[0.2em] 1/2
+\end{bmatrix}
+\]
+\end{block}
+
+\column{0.29\textwidth}
+\begin{block}{\(t=2\)}
+\[
+\bm{V}_2=
+\begin{bmatrix}
+11/24\\[0.2em] 7/24\\[0.2em] 1/4
+\end{bmatrix}
+\]
+\end{block}
+
+\column{0.29\textwidth}
+\begin{block}{\(t=3\)}
+\[
+\bm{V}_3\approx
+\begin{bmatrix}
+0.257\\[0.2em] 0.389\\[0.2em] 0.354
+\end{bmatrix}
+\]
+\end{block}
+\end{columns}
+
+\vspace{0.05em}
+\keybox{La distribución cambia al principio, pero empieza a acercarse a un comportamiento \warm{estable}.}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Visualizar la convergencia}
+\vspace{-0.25em}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\linewidth,
+  height=0.34\linewidth,
+  xmin=0,xmax=6,
+  xtick={0,1,2,3,4,5,6},
+  ymin=0,ymax=1,
+  xlabel={$t$},
+  ylabel={Probabilidad},
+  grid=major,
+  grid style={draw=gray!25},
+  axis line style={CatNavy},
+  tick style={CatNavy},
+  ticklabel style={font=\small},
+  label style={font=\small},
+  legend style={draw=none,fill=none,font=\scriptsize,at={(0.98,0.98)},anchor=north east}
+]
+\addplot+[CatNavy,thick,mark=*] coordinates {(0,1.000) (1,0.000) (2,0.458) (3,0.257) (4,0.348) (5,0.300) (6,0.330)};
+\addplot+[CatWarmDark,thick,mark=square*] coordinates {(0,0.000) (1,0.500) (2,0.292) (3,0.389) (4,0.347) (5,0.358) (6,0.340)};
+\addplot+[CatBlue,thick,mark=triangle*] coordinates {(0,0.000) (1,0.500) (2,0.250) (3,0.354) (4,0.306) (5,0.342) (6,0.330)};
+\legend{\(s_0\),\(s_1\),\(s_2\)}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-0.25em}
+{\scriptsize\keybox{Este gráfico es ideal para enlazar con el notebook: el estudiante ve enseguida \warm{qué converge} y \warm{cómo converge}.}}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Estado estacionario}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.58\textwidth}
+\begin{itemize}
+  \item Cuando la distribución deja de cambiar, llegamos al \warm{estado estacionario}.
+  \item Ese vector se denota \(\Vs\) y cumple:
+\end{itemize}
+
+\[
+\Vs=\M\Vs
+\]
+
+\[
+(\M-\bm{I})\Vs=\bm{0},
+\qquad
+\sum_i v_i^{\ast}=1
+\]
+
+\column{0.36\textwidth}
+\keybox{\warm{Ojo:} la fuente no deja de ser aleatoria.\\[0.35em]
+Lo que se estabiliza es la \warm{distribución global}\\
+de emisión.}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Del análisis a la simulación}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.56\textwidth}
+\begin{itemize}
+  \item Podemos resolver analíticamente.
+  \item También podemos \warm{simular} la fuente.
+  \item La simulación sirve para:
+  \begin{itemize}
+    \item validar resultados,
+    \item construir intuición,
+    \item conectar teoría y código.
+  \end{itemize}
+\end{itemize}
+
+\vspace{0.45em}
+\keybox{En lugar de mostrar pseudocódigo largo en la PPT, conviene dejar el detalle en \warm{Python/Colab}.}
+
+\column{0.40\textwidth}
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=0.82cm]
+  \node[draw=CatNavy,rounded corners=3pt,fill=CatLight,minimum width=2.75cm,minimum height=0.72cm] (r) {azar \(r\in[0,1)\)};
+  \node[draw=CatBlue,rounded corners=3pt,fill=white,minimum width=2.75cm,minimum height=0.72cm,below=of r] (m) {probabilidades acumuladas};
+  \node[draw=CatNavy,rounded corners=3pt,fill=CatLight,minimum width=2.75cm,minimum height=0.72cm,below=of m] (s) {símbolo siguiente};
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt] (r.south) -- (m.north);
+  \draw[-{Latex[length=2.5mm]},CatBlue,thick,shorten >=2pt,shorten <=2pt] (m.south) -- (s.north);
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Notebook / Colab}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.56\textwidth}
+\begin{block}{Demo sugerida en vivo}
+\scriptsize
+\begin{enumerate}
+  \item definir la matriz \(\M\),
+  \item calcular \(\bm{V}_1,\bm{V}_2,\bm{V}_3\),
+  \item estimar \(\bm{V}_t\) por simulación,
+  \item comparar analítico vs Monte Carlo,
+  \item observar la convergencia hacia \(\bm{V}^{\ast}\).
+\end{enumerate}
+\end{block}
+
+
+\column{0.38\textwidth}
+\begin{center}
+\IfFileExists{assets/fuentes_I_II_colab.png}{%
+  \href{\ColabFuentesNotebookUrl}{%
+    \includegraphics[width=0.74\linewidth]{assets/fuentes_I_II_colab.png}%
+  }%
+}{%
+  \href{\ColabFuentesNotebookUrl}{%
+    \scalebox{0.88}{\qrplaceholder{QR Colab\\Fuentes I}}%
+  }%
+}
+\end{center}
+
+\vspace{-0.25em}
+\end{columns}
+\end{frame}
+
+% -------------------------------------------------
+\begin{frame}{Cierre}
+\small
+\begin{block}{Qué nos llevamos de esta clase}
+\scriptsize
+\begin{itemize}
+  \item una fuente puede modelarse como proceso estocástico;
+  \item sin memoria y con memoria no son lo mismo;
+  \item una cadena de Markov se describe con una matriz de transición;
+  \item los vectores de estado muestran la evolución temporal;
+  \item el estado estacionario resume el comportamiento de largo plazo;
+  \item la simulación ayuda a entender y validar el modelo.
+\end{itemize}
+\end{block}
+
+\vspace{0.35em}
+{\small\keybox{\warm{Puente a Fuentes II:} además de saber cómo evoluciona la fuente,\\
+queremos medir cuánto tarda en \warm{llegar}, \warm{volver} y \warm{acoplarse}.}}
+\end{frame}
+
+\end{document}

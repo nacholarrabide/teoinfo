@@ -1,0 +1,43 @@
+---
+description: Convenciones LaTeX/Beamer para este proyecto
+globs: "**/*.tex"
+alwaysApply: false
+---
+
+# LaTeX/Beamer (Tectonic) – Convenciones del proyecto
+
+## Compilación
+
+- Compilamos con **Tectonic** y dejamos outputs en `build/`.
+- Evitar dependencias de TeXLive del sistema.
+
+## Reglas prácticas (para evitar errores comunes)
+
+- **Subíndices/superíndices**: no usar `_`/`^` en texto plano.
+  - ✅ `$s_0$`, `\(t+1\)`
+  - ❌ `s_0`, `t_1`
+
+- **Macros con subíndices**: si una macro ya tiene subíndice (ej. `\Vt=\bm{V}_t`), no apilar:
+  - ✅ `\bm{V}_{t+1}=\M\bm{V}_t`
+  - ❌ `\Vt_{t+1}`
+
+- **Fórmulas largas**: primero reformatear (cortes con `aligned`, `substack`), y si no entra:
+  - usar `\resizebox{0.98\linewidth}{!}{...}` dentro de la columna.
+
+## Overfull \hbox/\vbox (se ve mal en el PDF)
+
+Antes de “tapar” warnings, preferir:
+- ajustar `columns` (`\columnsep`, anchos),
+- bajar `pgfplots` height y leyenda,
+- reducir tamaño local (`\small`/`\scriptsize`),
+- partir líneas en `block`/`keybox`.
+
+## Cortes de palabra (guiones) en slides
+
+En **columnas angostas**, Babel puede partir palabras con guión y queda visualmente feo.
+
+- En los decks `fuentes_*.tex` ya está aplicado: `\hyphenpenalty=8000`, `\exhyphenpenalty=8000`, `\emergencystretch=3em` tras cargar `babel` (favorece mover la palabra entera a la línea siguiente o estirar espacios antes que hifenar).
+- **No** subir a `10000` en todo el documento salvo prueba: puede aumentar `Overfull \hbox`; si pasa, bajar penalidades o acortar redacción.
+- **Local**: `\mbox{texto crítico}` solo en casos puntuales (nombres propios, siglas); no abusar.
+- Si un **párrafo concreto** sigue feo: `\raggedright` solo en ese `block`/`keybox`/minipage, no en todo el tema.
+

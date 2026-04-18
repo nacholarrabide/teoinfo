@@ -1,0 +1,17 @@
+{
+  "latex-workshop.latex.tools": [
+    {
+      "name": "tectonic-buildsh",
+      "command": "${workspaceFolder}/build.sh",
+      "args": ["%DOC_EXT%"]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "tectonic (build.sh)",
+      "tools": ["tectonic-buildsh"]
+    }
+  ],
+  "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/build/%RELATIVE_DIR%",
+  "latex-workshop.view.pdf.viewer": "tab"
+}
